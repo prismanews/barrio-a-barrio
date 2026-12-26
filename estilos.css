@@ -1,5 +1,5 @@
 /* Barrio a Barrio — estilos compartidos. Letra grande y alto contraste para personas mayores. Versionar el enlace (?v=fecha) al cambiar reglas. */
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f7f3ea;
@@ -104,8 +104,6 @@
   }
   button:focus, a.btn:focus, a:focus, summary:focus { outline: 4px solid #1e40af; outline-offset: 3px; }
   .rapida a { text-underline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
-  @media print { .buttons, nav.areas { display:none; } body { background:#fff; } }
   #aviso { font-size: 21px; font-weight: bold; align-self: center; }
   textarea {
     width: 100%;
@@ -167,11 +165,9 @@
 .resumen{background:#fff;border:2px solid #d6cdb8;border-radius:18px;padding:20px 22px;margin:22px 0}
 .contacto{background:#fff;border:2px solid #d6cdb8;border-radius:18px;padding:20px 22px;margin:22px 0;text-align:left}
 @media(max-width:600px){.tres{grid-template-columns:1fr}}
-@media print{.tres{display:none}}
 
 /* Interacción ligera y accesible */
 html{scroll-behavior:smooth}
-.tema,button,a.btn,.stat{transition:transform .15s ease,box-shadow .15s ease}
 .tema:hover,.tema:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,83,45,.18)}
 button:active,a.btn:active{transform:scale(.98)}
 .gancho{background:#14532d;color:#fff;border-radius:18px;padding:26px 22px;margin:22px 0}
@@ -188,7 +184,6 @@ button:active,a.btn:active{transform:scale(.98)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
 .chips button{background:#fff;color:#14532d}
 .chips button[aria-pressed="true"]{background:#14532d;color:#fff}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tema,button,a.btn,.stat{transition:none}.tema:hover{transform:none}}
 
 
 /* Mejora visual e interactiva 2026-12-26c: degradado, profundidad y acciones de página.
@@ -208,7 +203,6 @@ button:active,a.btn:active{transform:scale(.98)}
   box-shadow:0 8px 24px rgba(26,26,26,.10);
 }
 .card,.resumen,.buscador,.cambios,.leyenda,.contacto{border-radius:20px}
-.stat,.tema{transition:transform .15s ease,box-shadow .15s ease}
 .stat:hover,.stat:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,83,45,.18)}
 .acciones-pagina{
   background:#fff;
@@ -240,21 +234,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,t
   .hero{padding:24px 18px;border-radius:18px}
   .acciones-pagina{padding:18px 16px}
 }
-@media(prefers-reduced-motion:reduce){
-  .stat,.tema,button,a.btn{transition:none}
-  .stat:hover,.tema:hover{transform:none}
-}
-@media print{
-  .acciones-pagina,.buttons,nav.areas,.tres,.buscador{display:none !important}
-  .hero{background:#fff;color:#000;box-shadow:none;border:2px solid #000}
-  .hero a{color:#000}
-  .card,.stat,.resumen,.cambios,.leyenda,.contacto{box-shadow:none;break-inside:avoid}
-  a[href^="http"]::after{content:" (" attr(href) ")";font-size:15px;word-break:break-all}
-}
 
 /* Orden portada 2026-12-26d: resumen, buscador, temas, detalle. Sin funcionalidades nuevas. */
 .resumen-datos{background:#fff;border:2px solid #d6cdb8;border-radius:20px;padding:22px;margin:22px 0;box-shadow:0 8px 24px rgba(26,26,26,.10)}
-.summary-tres{grid-template-columns:repeat(3,1fr)}
+.summary-tres{display:grid;grid-template-columns:repeat(3,1fr)}
 .interpretacion{background:#14532d;color:#fff;border-radius:18px;padding:22px;margin:18px 0 4px}
 .interpretacion a{color:#fff;text-underline-offset:4px}
 .interpretacion a.btn{background:#fff;color:#14532d;border-color:#fff}
@@ -266,4 +249,42 @@ details.tabla-numeros summary{cursor:pointer;font-weight:bold;font-size:24px;min
 details.tabla-numeros summary:focus-visible{outline:4px solid #1e40af;outline-offset:3px}
 .rapida a{color:#fff}
 @media(max-width:600px){.summary-tres{grid-template-columns:1fr}.resumen-datos{padding:18px 16px}}
-@media print{.interpretacion{background:#fff;color:#000;border:2px solid #000}.interpretacion a{color:#000}details.tabla-numeros summary{display:none}}
+
+/* Limpieza y tramos 2026-12-26e: móvil, tablet y escritorio. Sin cambio de estética ni contenido. */
+[id]{scroll-margin-top:24px}
+.buttons{gap:12px}
+.stat,.tema,.tarjeta,.card{min-width:0}
+.stat .v,.rapida .v,.gancho .v{overflow-wrap:anywhere}
+details.tabla-numeros{border:2px solid #d6cdb8;border-radius:14px;background:#fffdf8}
+details.tabla-numeros summary{border:0}
+details.tabla-numeros .tablewrap{padding:0 16px 16px}
+@media (min-width:601px) and (max-width:1024px){
+  body{font-size:20px;padding:18px 18px 44px}
+  .hero{padding:26px 22px}
+  .hero h1{font-size:40px}
+  .summary-tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .temas,.tarjetas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .buttons button,.buttons a.btn{flex:1 1 220px;justify-content:center}
+}
+@media (max-width:600px){
+  .summary,.summary-tres,.temas,.tres,.tarjetas{grid-template-columns:1fr}
+  .rapida .v{font-size:clamp(32px,10vw,40px)}
+  .gancho .v{font-size:clamp(24px,7vw,32px)}
+  details.tabla-numeros summary{font-size:20px;padding:14px 16px}
+  details.tabla-numeros .tablewrap{padding:0 10px 10px}
+}
+.tema,button,a.btn,.stat{transition:transform .15s ease,box-shadow .15s ease}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tema,button,a.btn,.stat,.interpretacion,details.tabla-numeros summary{transition:none}
+  .tema:hover,.stat:hover,button:active,a.btn:active{transform:none}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .acciones-pagina,.buttons,nav.areas,.tres,.buscador,details.tabla-numeros summary{display:none !important}
+  .hero,.interpretacion{background:#fff;color:#000;box-shadow:none;border:2px solid #000}
+  .hero a,.interpretacion a{color:#000}
+  .card,.stat,.resumen,.cambios,.leyenda,.contacto{box-shadow:none;break-inside:avoid}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:14px;word-break:break-all}
+}
