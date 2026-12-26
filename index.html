@@ -1,73 +1,243 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Barrio a Barrio — Vivienda y coste de vida en Arco Iris, Cerro-El Molino</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrio a Barrio — Vivienda y coste de vida en Arco Iris</title>
 <style>
-body{font-family:Georgia,serif;background:#f4f1ea;color:#292524;max-width:860px;margin:0 auto;padding:24px;line-height:1.55;font-size:19px}
-h1{line-height:1.15}h2{margin-top:0}
-.tag{display:inline-block;background:#166534;color:#fff;border-radius:999px;padding:2px 12px;font-family:sans-serif;font-size:14px}
-.card{background:#fffdf8;border:1px solid #e7e0d2;border-radius:16px;padding:20px;margin:18px 0}
-.warn{background:#fef3c7;border:2px solid #d97706;border-radius:12px;padding:14px 16px;margin:14px 0;font-family:sans-serif;font-size:16px}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e7e0d2;text-align:right}td:first-child,th:first-child{text-align:left}
-small{color:#57534e}.label{font-family:sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#166534;font-weight:bold}
-button,a.btn{font-family:sans-serif;font-size:16px;background:#166534;color:#fff;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-block;margin-right:8px}
-textarea{width:100%;min-height:90px;font-size:15px;margin-top:10px}
-</style></head>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f3ea;
+    color: #1a1a1a;
+    font-size: 21px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 20px 16px 48px;
+  }
+  main { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 38px; line-height: 1.2; margin: 12px 0; }
+  h2 { font-size: 28px; line-height: 1.3; margin: 0 0 12px; }
+  p { margin: 0 0 16px; }
+  .tag {
+    display: inline-block;
+    background: #14532d;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 8px 18px;
+  }
+  .card {
+    background: #ffffff;
+    border: 2px solid #d6cdb8;
+    border-radius: 18px;
+    padding: 24px 22px;
+    margin: 22px 0;
+  }
+  .label {
+    display: inline-block;
+    font-size: 19px;
+    font-weight: bold;
+    color: #ffffff;
+    background: #14532d;
+    border-radius: 10px;
+    padding: 6px 14px;
+    margin-bottom: 14px;
+  }
+  .label.cuenta { background: #1e40af; }
+  .label.cautela { background: #92400e; }
+  .label.nosabemos { background: #44403c; }
+  .big { font-size: 26px; font-weight: bold; }
+  .explain {
+    background: #eef6ee;
+    border-left: 8px solid #14532d;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+  .warn {
+    background: #fff7e0;
+    border: 3px solid #92400e;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .source { font-size: 19px; color: #333333; }
+  .tablewrap { overflow-x: auto; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 20px; min-width: 640px; }
+  th, td { padding: 14px 10px; border-bottom: 2px solid #d6cdb8; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #14532d; color: #ffffff; }
+  ul, ol { margin: 0 0 16px; padding-left: 28px; }
+  li { margin-bottom: 10px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0; }
+  button, a.btn {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 21px;
+    font-weight: bold;
+    background: #14532d;
+    color: #ffffff;
+    border: 3px solid #14532d;
+    border-radius: 14px;
+    padding: 16px 24px;
+    min-height: 60px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  button:focus, a.btn:focus, a:focus { outline: 4px solid #1e40af; outline-offset: 3px; }
+  #aviso { font-size: 21px; font-weight: bold; align-self: center; }
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    padding: 14px;
+    border: 2px solid #78716c;
+    border-radius: 12px;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
+  footer { font-size: 19px; color: #333333; text-align: center; margin-top: 32px; }
+  @media (max-width: 600px) {
+    body { font-size: 20px; padding: 14px 10px 40px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 25px; }
+    .card { padding: 20px 16px; }
+    button, a.btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
 <body>
-<p class="tag">Barrio a Barrio · piloto v0 · sin publicar</p>
+<main>
+<p class="tag">Barrio a Barrio · Primera prueba · Aún sin publicar</p>
 <h1>Vivienda y coste de vida en Arco Iris</h1>
-<p><strong>Cerro-El Molino, Fuenlabrada.</strong> ¿Qué está pasando en nuestros barrios, qué sabemos realmente y cómo afecta a la vida de la gente?</p>
+<p class="big">Cerro-El Molino, Fuenlabrada.</p>
+<p>Queremos responder a una pregunta sencilla:</p>
+<p><strong>¿Qué pasa en nuestro barrio, qué sabemos de verdad y cómo afecta a la vida de la gente?</strong></p>
+<p>En esta página lo contamos paso a paso. Sin palabras raras. Y diciendo siempre de dónde sale cada dato.</p>
 
-<div class="card">
-<p class="label">Dato · territorio</p>
-<p>Según el padrón municipal de 01-01-2022, Arco Iris son las secciones censales <strong>07-005 y 07-006</strong>, con <strong>3.001 habitantes</strong> entonces (1.148 + 1.853). El distrito Cerro-El Molino suma 29 secciones y 41.043 habitantes en ese padrón. Junta de distrito: Holanda 2 · 916079084 · jmdcerromolino@ayto-fuenlabrada.es.</p>
-<p><small>Fuente y fecha: padrón municipal, datos abiertos del Ayuntamiento de Fuenlabrada, 01-01-2022 (recurso actualizado 28-06-2022). Granularidad: sección censal. Limitación: la población es de 2022, no actual; sirve como mapa de correspondencia.</small></p>
+<section class="card">
+<p class="label">Dato seguro · Dónde estamos</p>
+<h2>Arco Iris, en números</h2>
+<p>En el padrón de 2022, en Arco Iris vivían <strong>3.001 personas</strong>.</p>
+<p>Todo el distrito Cerro-El Molino tenía entonces <strong>41.043 personas</strong>.</p>
+<div class="explain">
+<p><strong>¿Qué es una sección censal?</strong></p>
+<p>Es un trozo pequeño del barrio. Sirve para contar personas y hacer estadísticas. Arco Iris tiene dos trozos: se llaman <strong>07-005</strong> y <strong>07-006</strong>. En uno vivían 1.148 personas y en el otro, 1.853.</p>
 </div>
+<p><strong>Junta de distrito:</strong> calle Holanda, 2. Teléfono: 916079084.</p>
+<p class="source">Fuente: padrón municipal del Ayuntamiento de Fuenlabrada, 1 de enero de 2022. Ojo: es de 2022, no de hoy. Sirve para saber qué trozos forman el barrio.</p>
+</section>
 
-<div class="card">
-<p class="label">Dato · renta y alquiler 2024</p>
-<table>
-<tr><th>Sección</th><th>Renta neta / persona</th><th>Renta neta / hogar</th><th>Alquiler mediano declarado</th><th>Testigos</th></tr>
-<tr><td>07-005</td><td>13.955 €</td><td>39.908 €</td><td>665 €/mes</td><td>48</td></tr>
-<tr><td>07-006</td><td>14.772 €</td><td>40.375 €</td><td>≈724 €/mes</td><td>49</td></tr>
-<tr><td>Fuenlabrada</td><td>14.321 €</td><td>40.350 €</td><td>≈683 €/mes</td><td>8.651</td></tr>
-</table>
-
-<div class="warn">⚠️ <strong>Cautela SERPAVI:</strong> el alquiler procede de una elaboración secundaria de datos SERPAVI/MIVAU 2024 y está <strong>pendiente de contraste con la descarga oficial SERPAVI</strong>. No es todavía un dato plenamente verificado. Es alquiler declarado en IRPF, no precio de anuncio ni de contrato nuevo, y la muestra por sección es pequeña (48–49 testigos): no debe leerse con más precisión de la que permite.</div>
-
-<p class="label">Interpretación · cálculo visible</p>
-<p>La renta neta media por persona estimada para Arco Iris, ponderada con la población del padrón de 2022, se sitúa en torno a <strong>14.459 €</strong>, aproximadamente un <strong>1 % por encima</strong> de la media municipal de 2024. La comparación es orientativa, ya que combina población de 2022 con datos de renta de 2024.</p>
-<p>Esfuerzo orientativo del alquiler sobre la renta media por hogar: 665 € × 12 = <strong>7.980 €/año</strong>, aproximadamente el <strong>20,0 %</strong> de 39.908 € en 07-005; 724 € × 12 = <strong>8.688 €/año</strong>, aproximadamente el <strong>21,5 %</strong> de 40.375 € en 07-006. No es el esfuerzo de un hogar inquilino típico. Las medianas no se promedian: Arco Iris se presenta como horquilla entre sus dos secciones, 665–724 €/mes.</p>
-<p><small>Fuentes y fecha: INE, Atlas de Distribución de Renta de los Hogares, tabla 31097, año 2024. SERPAVI/MIVAU 2024 vía elaboración secundaria, pendiente de verificación oficial directa. Granularidad: sección censal; Fuenlabrada es referencia municipal.</small></p>
-
-<p class="label">Limitaciones y huecos</p>
+<section class="card">
+<p class="label">Dato seguro · Dinero que entra en casa</p>
+<h2>¿Cuánto dinero entra en las casas?</h2>
+<div class="explain">
+<p><strong>¿Qué es la renta media?</strong></p>
+<p>Es el dinero que entra en un año, repartido entre todas las personas. Es una media: unas casas ganan más y otras ganan menos. No es lo que gana cada vecino.</p>
+</div>
+<p>Datos del año 2024:</p>
 <ul>
-<li>Población actual por barrio: el padrón abierto está parado en 2022.</li>
-<li>Verificación directa del alquiler contra la base oficial SERPAVI descargable.</li>
-<li>Hogares por sección para ponderar la renta por hogar sin aproximación.</li>
-<li>Precio de compra por barrio, sin scraping.</li>
+<li>En el trozo 07-005: <strong>13.955 € al año por persona</strong>.</li>
+<li>En el trozo 07-006: <strong>14.772 € al año por persona</strong>.</li>
+<li>En toda Fuenlabrada: <strong>14.321 € al año por persona</strong>.</li>
 </ul>
+<p>Por casa entera, la media fue de 39.908 € en un trozo y de 40.375 € en el otro. En Fuenlabrada, 40.350 €.</p>
+<p class="source">Fuente: INE, Atlas de Distribución de Renta de los Hogares, año 2024.</p>
+</section>
 
-<p>
-<a class="btn" href="vivienda-arco-iris-2024.csv" download>Descargar datos CSV</a>
-<button id="copiarCita" type="button">Copiar cita automática</button>
+<section class="card">
+<p class="label cautela">Dato con cautela · Alquiler</p>
+<h2>¿Cuánto se paga de alquiler?</h2>
+<div class="explain">
+<p><strong>¿Qué es SERPAVI?</strong></p>
+<p>Es una base de datos del Ministerio de Vivienda. Recoge alquileres declarados en la declaración de la renta, el IRPF. No son precios de anuncios. Son alquileres que ya se pagan.</p>
+<p><strong>¿Qué es la mediana?</strong></p>
+<p>Es el precio del medio. La mitad de los alquileres cuesta menos y la otra mitad cuesta más.</p>
+</div>
+<p>Alquiler del medio en 2024:</p>
+<ul>
+<li>Trozo 07-005: <strong>665 € al mes</strong>.</li>
+<li>Trozo 07-006: <strong>unos 724 € al mes</strong>.</li>
+<li>Toda Fuenlabrada: <strong>unos 683 € al mes</strong>.</li>
+</ul>
+<div class="warn">
+<p><strong>⚠️ Cuidado con este dato.</strong></p>
+<p>Todavía no lo hemos comprobado en la descarga oficial de SERPAVI. Viene de un trabajo de otra persona con esos datos.</p>
+<p>Además, en cada trozo del barrio solo hay 48 o 49 alquileres contados. Son pocos. Por eso hay que tomarlo como una pista, no como una cifra exacta.</p>
+</div>
+<p class="source">Fuente: SERPAVI, Ministerio de Vivienda, año 2024, pendiente de comprobar en la fuente oficial.</p>
+</section>
+
+<section class="card">
+<p class="label cuenta">Nuestra cuenta · Lo que pensamos</p>
+<h2>¿Qué quiere decir todo esto?</h2>
+<p>Si juntamos los dos trozos, Arco Iris queda en unos <strong>14.459 € al año por persona</strong>.</p>
+<p>Es más o menos un <strong>1 % más</strong> que la media de Fuenlabrada. Casi lo mismo.</p>
+<p>Esta cuenta mezcla personas contadas en 2022 con dinero de 2024. Por eso es orientativa. No es exacta.</p>
+<h2>¿Qué parte del dinero se va en alquiler?</h2>
+<p>En el trozo 07-005: 665 € por 12 meses son <strong>7.980 € al año</strong>. Es más o menos el <strong>20 %</strong> del dinero medio de una casa.</p>
+<p>En el trozo 07-006: 724 € por 12 meses son <strong>8.688 € al año</strong>. Es más o menos el <strong>21,5 %</strong>.</p>
+<p>Ojo: esto no es lo que paga una familia concreta. Cada casa es distinta. Es solo una cuenta para hacerse una idea.</p>
+</section>
+
+<section class="card">
+<p class="label">Todos los números juntos</p>
+<h2>Tabla para quien quiera verla</h2>
+<div class="tablewrap">
+<table>
+<tr><th>Zona</th><th>Dinero por persona</th><th>Dinero por casa</th><th>Alquiler al mes</th><th>Alquileres contados</th></tr>
+<tr><td>Arco Iris 07-005</td><td>13.955 €</td><td>39.908 €</td><td>665 €</td><td>48</td></tr>
+<tr><td>Arco Iris 07-006</td><td>14.772 €</td><td>40.375 €</td><td>≈724 €</td><td>49</td></tr>
+<tr><td>Fuenlabrada</td><td>14.321 €</td><td>40.350 €</td><td>≈683 €</td><td>8.651</td></tr>
+</table>
+</div>
+<p class="source">Dinero: INE, año 2024. Alquiler: SERPAVI 2024, pendiente de comprobar en la fuente oficial.</p>
+</section>
+
+<section class="card">
+<p class="label nosabemos">Lo que aún no sabemos</p>
+<h2>Lo que nos falta</h2>
+<ul>
+<li>Cuánta gente vive hoy en Arco Iris. El último padrón abierto es de 2022.</li>
+<li>Comprobar el alquiler en la descarga oficial de SERPAVI.</li>
+<li>Cuántas casas hay en cada trozo, para hacer la cuenta sin aproximar.</li>
+<li>Cuánto cuesta comprar una casa en el barrio, con datos fiables.</li>
+</ul>
+<p>Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p>
+</section>
+
+<section class="card">
+<h2>Descargar y compartir</h2>
+<p>Puedes bajar los números en una tabla. O copiar una frase para citar esta página.</p>
+<div class="buttons">
+<a class="btn" href="vivienda-arco-iris-2024.csv" download>⬇ Descargar los datos</a>
+<button id="copiarCita" type="button">📋 Copiar la cita</button>
 <span id="aviso" aria-live="polite"></span>
-</p>
+</div>
+<p><label for="cita"><strong>La cita, por si quieres copiarla a mano:</strong></label></p>
 <textarea id="cita" readonly>Barrio a Barrio (piloto v0, sin publicar). «Vivienda y coste de vida en Arco Iris, Cerro-El Molino (Fuenlabrada)». Renta neta media por persona 2024: 13.955 € (sección 07-005) y 14.772 € (07-006); Fuenlabrada, 14.321 € (INE, Atlas de Distribución de Renta de los Hogares, tabla 31097). Alquiler mediano declarado 2024: 665 €/mes y ≈724 €/mes, 48–49 testigos por sección (SERPAVI/MIVAU vía elaboración secundaria, pendiente de contraste con la descarga oficial). Correspondencia barrio–secciones y población: padrón municipal 01-01-2022, datos abiertos del Ayuntamiento de Fuenlabrada.</textarea>
-</div>
+</section>
 
-<div class="card">
-<p class="label">Plantilla editorial de Barrio a Barrio</p>
+<section class="card">
+<h2>Cómo trabajamos en Barrio a Barrio</h2>
 <ol>
-<li><strong>Dato</strong>, con su etiqueta: hecho documentado, dato, declaración o interpretación.</li>
-<li><strong>Fuente y fecha.</strong></li>
-<li><strong>Granularidad:</strong> sección, barrio, distrito o municipio.</li>
-<li><strong>Interpretación con cálculo visible.</strong></li>
-<li><strong>Limitaciones</strong> visibles en la propia ficha.</li>
-<li><strong>Huecos de información.</strong></li>
+<li>Decimos el dato y si es seguro, con cautela o una cuenta nuestra.</li>
+<li>Decimos de dónde sale y de qué año es.</li>
+<li>Explicamos las palabras raras.</li>
+<li>Enseñamos las cuentas, paso a paso.</li>
+<li>Decimos lo que aún no sabemos.</li>
 </ol>
-</div>
+</section>
 
-<p><small>Laboratorio de tecnología cívica · Tecnología para entender, recordar y proteger</small></p>
+<footer>
+<p><strong>Tecnología para entender, recordar y proteger.</strong></p>
+</footer>
+</main>
 <script>
 document.getElementById('copiarCita').addEventListener('click', async () => {
   const texto = document.getElementById('cita').value;
@@ -85,4 +255,5 @@ document.getElementById('copiarCita').addEventListener('click', async () => {
   }
 });
 </script>
-</body></html>
+</body>
+</html>
