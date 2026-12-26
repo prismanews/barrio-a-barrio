@@ -258,7 +258,7 @@ document.querySelectorAll('.descargarPng').forEach(btn=>btn.addEventListener('cl
   cuenta.textContent=vis.length+' de '+datos.length+' entradas publicables · corte 26-12-2026';
   lista.innerHTML=vis.map(function(a){
    var fuente=a.fuente_url?'<a href="'+esc(a.fuente_url)+'" referrerpolicy="no-referrer">Fuente</a>'+(a.fuente_nombre?' · '+esc(a.fuente_nombre):''):'Sin fuente enlazada todavía';
-   return '<li><span class="label'+(a.estado==='Pendiente'?' nosabemos':a.estado==='En comprobación'?' cautela':'')+'">'+a.estado+'</span> <strong>'+a.categoria+'</strong> · '+a.zona+'<br>'+a.resumen+'<br><span class="source">'+fuente+' · revisión '+esc(a.ultima_revision)+' · origen '+esc(a.origen)+'</span></li>';
+   return '<li><span class="label'+(a.estado==='Pendiente'?' nosabemos':a.estado==='En comprobación'?' cautela':'')+'">'+esc(a.estado)+'</span> <strong>'+esc(a.categoria)+'</strong> · '+esc(a.zona)+'<br>'+esc(a.resumen)+'<br><span class="source">'+fuente+' · revisión '+esc(a.ultima_revision)+' · origen '+esc(a.origen)+'</span></li>';
   }).join('')||'<li>Sin entradas con ese filtro.</li>';
  }
  fc.addEventListener('change',pintar);fe.addEventListener('change',pintar);
