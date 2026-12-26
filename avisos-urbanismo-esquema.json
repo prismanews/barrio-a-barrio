@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Avisos de urbanismo — Barrio a Barrio",
+  "type": "object",
+  "required": [
+    "fecha_corte",
+    "avisos"
+  ],
+  "properties": {
+    "fecha_corte": {
+      "type": "string",
+      "format": "date"
+    },
+    "avisos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "zona",
+          "categoria",
+          "estado",
+          "fecha_corte",
+          "fuente_url",
+          "fuente_nombre",
+          "fecha_fuente",
+          "ultima_revision",
+          "publicable",
+          "origen",
+          "resumen",
+          "aviso_no_oficial"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "zona": {
+            "enum": [
+              "Arco Iris",
+              "Cerro-El Molino",
+              "Arco Iris / Cerro-El Molino"
+            ]
+          },
+          "categoria": {
+            "enum": [
+              "aceras",
+              "limpieza",
+              "alumbrado",
+              "mobiliario",
+              "obras",
+              "accesibilidad",
+              "punto-limpio"
+            ]
+          },
+          "estado": {
+            "enum": [
+              "Confirmado",
+              "En comprobación",
+              "Pendiente",
+              "Actualizado"
+            ]
+          },
+          "fecha_corte": {
+            "type": "string",
+            "format": "date"
+          },
+          "fuente_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "resumen": {
+            "type": "string",
+            "minLength": 10
+          },
+          "aviso_no_oficial": {
+            "const": true
+          },
+          "fuente_nombre": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fecha_fuente": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "ultima_revision": {
+            "type": "string",
+            "format": "date"
+          },
+          "publicable": {
+            "type": "boolean"
+          },
+          "origen": {
+            "enum": [
+              "documental",
+              "vecinal-revisado",
+              "municipal",
+              "prensa"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

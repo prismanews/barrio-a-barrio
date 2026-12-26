@@ -341,3 +341,9 @@ details.pliegue[open]>summary::after{content:" ▾"}
 .en-investigacion details.tema{padding:10px 12px!important}.en-investigacion .tema .t{font-size:17px!important}
 .en-investigacion .tema .d{font-size:13px}
 @media(max-width:700px){.en-investigacion .temas{grid-template-columns:1fr!important}.summary-tres{grid-template-columns:1fr!important}}
+/* Mi calle registro 2026-12-26j */
+.vistazo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vistazo>div{background:#f5f0e6;border-radius:12px;padding:12px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.filtros label{font-weight:bold}
+.filtros select{font-size:18px;padding:12px;border:2px solid #78716c;border-radius:12px;min-height:52px;background:#fff}
+.registro-lista{list-style:none;padding:0}.registro-lista li{border:2px solid #d6cdb8;border-radius:14px;padding:14px;margin:10px 0;background:#fffdf8}
+@media(max-width:700px){.vistazo{grid-template-columns:1fr}.filtros label,.filtros select{width:100%}}
