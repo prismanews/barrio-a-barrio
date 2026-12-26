@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plantilla de ficha — Barrio a Barrio</title>
+<meta name="description" content="Plantilla interna de ficha: respuesta en 10 segundos, qué significa y compruébalo, con etiquetas y huecos visibles.">
+<meta name="theme-color" content="#14532d">
+<link rel="stylesheet" href="estilos.css?v=20261226">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<main id="contenido">
+<p class="tag">Barrio a Barrio · Piloto v0 · Datos en revisión</p>
+<p class="updated">Última actualización: [fecha].</p>
+<h1>[Pregunta de vecina: ¿qué quieres saber?]</h1>
+<p><strong>[Barrio, distrito, Fuenlabrada.]</strong> Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p>
+<section class="cambios"><h2>Cambios desde el último corte</h2><p>[Qué ha cambiado, qué dato entra y qué hueco se cierra. Sin cambios silenciosos.]</p></section>
+<section class="leyenda"><h2>Cómo leer las etiquetas</h2><ul>
+<li><span class="label">Dato seguro</span> fuente y fecha claras.</li>
+<li><span class="label cautela">Dato con cautela</span> pista útil, pendiente de comprobar en la fuente oficial.</li>
+<li><span class="label cuenta">Nuestra cuenta</span> cálculo nuestro, enseñado paso a paso.</li>
+<li><span class="label nosabemos">Lo que aún no sabemos</span> hueco visible, con el documento que lo comprobaría.</li>
+</ul></section>
+<section class="rapida"><p class="nivel">Respuesta en 10 segundos</p><p class="v">[Cifra grande con año]</p><p>[Frase sencilla y cautela si la hay.]</p></section>
+<section class="card"><h2>Qué significa</h2><p>[Interpretación en lenguaje llano, sin tecnicismos sin explicar.]</p></section>
+<section class="card"><h2>Compruébalo</h2><p class="source">Fuente: [organismo, año, enlace]. Granularidad: [sección/distrito/municipio].</p>
+<div class="meta-descarga"><p><strong>Datos descargables:</strong> CSV, [filas], fecha de corte [fecha]. <strong>Límite:</strong> [advertencia que viaja en el CSV].</p></div>
+<p><label for="cita-corta"><strong>Cita corta, para redes:</strong></label></p>
+<textarea id="cita-corta" readonly style="min-height:90px">[Dato con año, fuente y cautela. Barrio a Barrio, fecha: URL con ancla]</textarea>
+</section>
+<section class="card"><h2>Lo que aún no sabemos</h2><ul><li id="hueco-ejemplo"><strong>[Pregunta]</strong> Para comprobarlo necesitamos: [documento concreto].</li></ul></section>
+<footer><p><strong>Tecnología para entender, recordar y proteger.</strong></p></footer>
+</main>
+</body>
+</html>
