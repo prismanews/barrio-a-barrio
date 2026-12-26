@@ -280,6 +280,18 @@ details.tabla-numeros .tablewrap{padding:0 16px 16px}
   .tema,button,a.btn,.stat,.interpretacion,details.tabla-numeros summary{transition:none}
   .tema:hover,.stat:hover,button:active,a.btn:active{transform:none}
 }
+/* Ajustes finos móvil 2026-12-26f: menos altura, misma letra principal. */
+@media (max-width:600px){
+  .hero{padding:18px 18px 16px;margin:14px 0 18px}
+  .hero h1{margin:0 0 8px}
+  .hero p{margin:0 0 10px}
+  .hero .big{line-height:1.35}
+  .hero p:last-child{margin-bottom:0}
+  .stat{padding:17px 18px}
+  .en-investigacion .tema{padding:18px;border-width:2px;min-height:0}
+  .en-investigacion .tema .t{font-size:25px;line-height:1.25}
+  .en-investigacion .tema .d{margin-top:6px}
+}
 @media print{
   body{background:#fff;color:#000}
   .acciones-pagina,.buttons,nav.areas,.tres,.buscador,details.tabla-numeros summary{display:none !important}
