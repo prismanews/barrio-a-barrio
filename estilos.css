@@ -308,3 +308,30 @@ button,a.btn{gap:10px}
   .card,.stat,.resumen,.cambios,.leyenda,.contacto{box-shadow:none;break-inside:avoid}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:14px;word-break:break-all}
 }
+
+/* Compacto tipo Prisma 2026-12-26h: escaneable, menos scroll, letra legible */
+body{font-size:18px;line-height:1.45;padding:12px 12px 40px}
+main{max-width:980px}
+h1{font-size:30px;margin:4px 0}h2{font-size:22px;margin:0 0 8px}h3{font-size:19px}
+p{margin:0 0 10px}.tag{font-size:15px;padding:4px 12px}.updated{font-size:15px;display:inline;margin-left:8px}
+.hero{padding:14px 16px!important;margin:10px 0!important;border-radius:14px}
+.hero p{margin:0}.hero .big{font-size:19px}
+.card,.resumen,.cambios,.leyenda,.buscador,.acciones-pagina,.contacto,nav.areas{padding:14px 16px!important;margin:10px 0!important;border-radius:14px}
+.summary{gap:10px;margin:10px 0}.stat{padding:12px 14px;border-width:2px;border-radius:14px}
+.stat .k{font-size:14px}.stat .v{font-size:32px;margin:2px 0}.stat p{font-size:16px;margin:0}
+.interpretacion{padding:12px 14px!important;margin:10px 0!important}
+.buttons{gap:10px;margin:10px 0}button,a.btn{font-size:17px;padding:10px 16px;min-height:52px;border-width:2px;border-radius:12px}
+.buscador input{font-size:18px!important;padding:12px!important;min-height:52px}
+.preguntas{margin:8px 0 0;padding:0}.preguntas li{margin:6px 0}.preguntas a{padding:10px 12px!important;min-height:48px;font-size:17px}
+.temas{gap:10px!important}.tema{padding:14px!important}.tema .t{font-size:20px!important}.tema .d{font-size:16px}
+details.pliegue{background:#fff;border:2px solid #d6cdb8;border-radius:14px;margin:10px 0;padding:0 16px}
+details.pliegue>summary{cursor:pointer;font-weight:bold;font-size:19px;padding:14px 0;min-height:52px;list-style:none}
+details.pliegue>summary::-webkit-details-marker{display:none}
+details.pliegue>summary::after{content:" ▸";color:#14532d}
+details.pliegue[open]>summary::after{content:" ▾"}
+.label{font-size:15px;padding:3px 10px;margin-bottom:8px}.source{font-size:16px}
+.explain,.warn{padding:10px 12px;margin:10px 0}
+.tres{gap:10px!important}.tres a{padding:12px!important;font-size:17px}
+.sr{position:absolute;left:-9999px}
+@media(min-width:701px){.summary-tres{grid-template-columns:repeat(3,1fr)}.temas{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){body{font-size:17px}h1{font-size:26px}.stat .v{font-size:30px}button,a.btn{width:auto}}
