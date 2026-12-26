@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barrio a Barrio — Vivienda y coste de vida en Arco Iris, Cerro-El Molino</title>
+<style>
+body{font-family:Georgia,serif;background:#f4f1ea;color:#292524;max-width:860px;margin:0 auto;padding:24px;line-height:1.55;font-size:19px}
+h1{line-height:1.15}h2{margin-top:0}
+.tag{display:inline-block;background:#166534;color:#fff;border-radius:999px;padding:2px 12px;font-family:sans-serif;font-size:14px}
+.card{background:#fffdf8;border:1px solid #e7e0d2;border-radius:16px;padding:20px;margin:18px 0}
+.warn{background:#fef3c7;border:2px solid #d97706;border-radius:12px;padding:14px 16px;margin:14px 0;font-family:sans-serif;font-size:16px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e7e0d2;text-align:right}td:first-child,th:first-child{text-align:left}
+small{color:#57534e}.label{font-family:sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#166534;font-weight:bold}
+button,a.btn{font-family:sans-serif;font-size:16px;background:#166534;color:#fff;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-block;margin-right:8px}
+textarea{width:100%;min-height:90px;font-size:15px;margin-top:10px}
+</style></head>
+<body>
+<p class="tag">Barrio a Barrio · piloto v0 · sin publicar</p>
+<h1>Vivienda y coste de vida en Arco Iris</h1>
+<p><strong>Cerro-El Molino, Fuenlabrada.</strong> ¿Qué está pasando en nuestros barrios, qué sabemos realmente y cómo afecta a la vida de la gente?</p>
+
+<div class="card">
+<p class="label">Dato · territorio</p>
+<p>Según el padrón municipal de 01-01-2022, Arco Iris son las secciones censales <strong>07-005 y 07-006</strong>, con <strong>3.001 habitantes</strong> entonces (1.148 + 1.853). El distrito Cerro-El Molino suma 29 secciones y 41.043 habitantes en ese padrón. Junta de distrito: Holanda 2 · 916079084 · jmdcerromolino@ayto-fuenlabrada.es.</p>
+<p><small>Fuente y fecha: padrón municipal, datos abiertos del Ayuntamiento de Fuenlabrada, 01-01-2022 (recurso actualizado 28-06-2022). Granularidad: sección censal. Limitación: la población es de 2022, no actual; sirve como mapa de correspondencia.</small></p>
+</div>
+
+<div class="card">
+<p class="label">Dato · renta y alquiler 2024</p>
+<table>
+<tr><th>Sección</th><th>Renta neta / persona</th><th>Renta neta / hogar</th><th>Alquiler mediano declarado</th><th>Testigos</th></tr>
+<tr><td>07-005</td><td>13.955 €</td><td>39.908 €</td><td>665 €/mes</td><td>48</td></tr>
+<tr><td>07-006</td><td>14.772 €</td><td>40.375 €</td><td>≈724 €/mes</td><td>49</td></tr>
+<tr><td>Fuenlabrada</td><td>14.321 €</td><td>40.350 €</td><td>≈683 €/mes</td><td>8.651</td></tr>
+</table>
+
+<div class="warn">⚠️ <strong>Cautela SERPAVI:</strong> el alquiler procede de una elaboración secundaria de datos SERPAVI/MIVAU 2024 y está <strong>pendiente de contraste con la descarga oficial SERPAVI</strong>. No es todavía un dato plenamente verificado. Es alquiler declarado en IRPF, no precio de anuncio ni de contrato nuevo, y la muestra por sección es pequeña (48–49 testigos): no debe leerse con más precisión de la que permite.</div>
+
+<p class="label">Interpretación · cálculo visible</p>
+<p>La renta neta media por persona estimada para Arco Iris, ponderada con la población del padrón de 2022, se sitúa en torno a <strong>14.459 €</strong>, aproximadamente un <strong>1 % por encima</strong> de la media municipal de 2024. La comparación es orientativa, ya que combina población de 2022 con datos de renta de 2024.</p>
+<p>Esfuerzo orientativo del alquiler sobre la renta media por hogar: 665 € × 12 = <strong>7.980 €/año</strong>, aproximadamente el <strong>20,0 %</strong> de 39.908 € en 07-005; 724 € × 12 = <strong>8.688 €/año</strong>, aproximadamente el <strong>21,5 %</strong> de 40.375 € en 07-006. No es el esfuerzo de un hogar inquilino típico. Las medianas no se promedian: Arco Iris se presenta como horquilla entre sus dos secciones, 665–724 €/mes.</p>
+<p><small>Fuentes y fecha: INE, Atlas de Distribución de Renta de los Hogares, tabla 31097, año 2024. SERPAVI/MIVAU 2024 vía elaboración secundaria, pendiente de verificación oficial directa. Granularidad: sección censal; Fuenlabrada es referencia municipal.</small></p>
+
+<p class="label">Limitaciones y huecos</p>
+<ul>
+<li>Población actual por barrio: el padrón abierto está parado en 2022.</li>
+<li>Verificación directa del alquiler contra la base oficial SERPAVI descargable.</li>
+<li>Hogares por sección para ponderar la renta por hogar sin aproximación.</li>
+<li>Precio de compra por barrio, sin scraping.</li>
+</ul>
+
+<p>
+<a class="btn" href="vivienda-arco-iris-2024.csv" download>Descargar datos CSV</a>
+<button id="copiarCita" type="button">Copiar cita automática</button>
+<span id="aviso" aria-live="polite"></span>
+</p>
+<textarea id="cita" readonly>Barrio a Barrio (piloto v0, sin publicar). «Vivienda y coste de vida en Arco Iris, Cerro-El Molino (Fuenlabrada)». Renta neta media por persona 2024: 13.955 € (sección 07-005) y 14.772 € (07-006); Fuenlabrada, 14.321 € (INE, Atlas de Distribución de Renta de los Hogares, tabla 31097). Alquiler mediano declarado 2024: 665 €/mes y ≈724 €/mes, 48–49 testigos por sección (SERPAVI/MIVAU vía elaboración secundaria, pendiente de contraste con la descarga oficial). Correspondencia barrio–secciones y población: padrón municipal 01-01-2022, datos abiertos del Ayuntamiento de Fuenlabrada.</textarea>
+</div>
+
+<div class="card">
+<p class="label">Plantilla editorial de Barrio a Barrio</p>
+<ol>
+<li><strong>Dato</strong>, con su etiqueta: hecho documentado, dato, declaración o interpretación.</li>
+<li><strong>Fuente y fecha.</strong></li>
+<li><strong>Granularidad:</strong> sección, barrio, distrito o municipio.</li>
+<li><strong>Interpretación con cálculo visible.</strong></li>
+<li><strong>Limitaciones</strong> visibles en la propia ficha.</li>
+<li><strong>Huecos de información.</strong></li>
+</ol>
+</div>
+
+<p><small>Laboratorio de tecnología cívica · Tecnología para entender, recordar y proteger</small></p>
+<script>
+document.getElementById('copiarCita').addEventListener('click', async () => {
+  const texto = document.getElementById('cita').value;
+  const aviso = document.getElementById('aviso');
+  try {
+    await navigator.clipboard.writeText(texto);
+    aviso.textContent = '✅ Cita copiada';
+  } catch (e) {
+    const t = document.getElementById('cita');
+    t.focus(); t.select();
+    if (t.setSelectionRange) t.setSelectionRange(0, texto.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    aviso.textContent = ok ? '✅ Cita copiada' : 'Texto seleccionado: cópialo a mano';
+  }
+});
+</script>
+</body></html>
