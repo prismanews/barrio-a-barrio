@@ -168,3 +168,24 @@
 .contacto{background:#fff;border:2px solid #d6cdb8;border-radius:18px;padding:20px 22px;margin:22px 0;text-align:left}
 @media(max-width:600px){.tres{grid-template-columns:1fr}}
 @media print{.tres{display:none}}
+
+/* Interacción ligera y accesible */
+html{scroll-behavior:smooth}
+.tema,button,a.btn,.stat{transition:transform .15s ease,box-shadow .15s ease}
+.tema:hover,.tema:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,83,45,.18)}
+button:active,a.btn:active{transform:scale(.98)}
+.gancho{background:#14532d;color:#fff;border-radius:18px;padding:26px 22px;margin:22px 0}
+.gancho .v{font-size:34px;font-weight:bold;line-height:1.25}
+.gancho a.btn{background:#fff;color:#14532d;border-color:#fff}
+.gancho a{color:#fff}
+.buscador{background:#fff;border:3px solid #14532d;border-radius:18px;padding:22px;margin:22px 0}
+.buscador label{font-size:26px;font-weight:bold;display:block;margin-bottom:12px}
+.buscador input{width:100%;font-size:22px;padding:16px;border:3px solid #78716c;border-radius:14px;min-height:64px}
+.preguntas{list-style:none;padding:0;margin:16px 0 0}
+.preguntas li{margin:10px 0}
+.preguntas a{display:block;background:#f5f0e6;border:2px solid #d6cdb8;border-radius:14px;padding:16px 18px;color:#14532d;font-weight:bold;text-decoration:none;min-height:60px}
+.preguntas a:hover,.preguntas a:focus-visible{background:#eef6ee;border-color:#14532d}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.chips button{background:#fff;color:#14532d}
+.chips button[aria-pressed="true"]{background:#14532d;color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tema,button,a.btn,.stat{transition:none}.tema:hover{transform:none}}

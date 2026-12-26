@@ -29,13 +29,27 @@
 ]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314532d'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilos.css?v=20261226">
+<link rel="stylesheet" href="estilos.css?v=20261226b">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <main id="contenido">
 <p class="tag">Barrio a Barrio · Piloto v0 · Datos en revisión</p>
 <p class="updated">Última actualización: 26 de diciembre de 2026.</p>
+<div class="hero"><h1>¿Conoces de verdad tu barrio?</h1><p class="big">Tu barrio, contado con datos.</p><p class="big">Arco Iris · Cerro-El Molino · Fuenlabrada</p><p>Descubre qué sabemos de Arco Iris: qué dicen los datos, qué está pasando y qué queda por comprobar.</p><p><strong>Más contexto. Más barrio. Datos que puedes comprobar.</strong></p></div>
+<section class="gancho" aria-labelledby="gancho-titulo"><h2 id="gancho-titulo">El dato que se comenta en el barrio</h2><p class="v">En Arco Iris, el alquiler se come en torno a una quinta parte del dinero medio de una casa.</p><p>665–724 € al mes en 2024, según la sección. <strong>Dato con cautela:</strong> pendiente de verificar en la descarga oficial de SERPAVI, con solo 48–49 alquileres contados por sección.</p><div class="buttons"><a class="btn" href="https://wa.me/?text=En%20Arco%20Iris%2C%20el%20alquiler%20se%20come%20en%20torno%20a%20una%20quinta%20parte%20del%20dinero%20medio%20de%20una%20casa%20%28665%E2%80%93724%20%E2%82%AC%2Fmes%2C%202024%2C%20dato%20con%20cautela%29.%20Barrio%20a%20Barrio%3A%20https%3A//prismanews.github.io/barrio-a-barrio/%23dato-alquiler" target="_blank" rel="noopener">💬 Compartir por WhatsApp</a><a class="btn" href="#dato-alquiler">Ver el dato y su cautela</a></div></section>
+<section class="buscador" aria-labelledby="buscador-titulo"><h2 id="buscador-titulo">¿Qué quieres saber de tu barrio?</h2><label for="buscar-pregunta">Escribe tu pregunta con tus palabras</label><input id="buscar-pregunta" type="search" list="sugerencias" placeholder="Por ejemplo: alquiler, punto limpio, obras…" autocomplete="off"><datalist id="sugerencias"><option value="alquiler"><option value="punto limpio"><option value="obras"><option value="renta"><option value="servicios"><option value="dinero público"></datalist><p>Sin inteligencia artificial: solo filtra preguntas que ya tienen respuesta o hueco documentado en esta web.</p><p id="buscar-aviso" aria-live="polite"></p><ul class="preguntas" id="lista-preguntas">
+<li data-buscar="alquiler cuesta vivir precio piso renta vivienda"><a href="#dato-alquiler">¿Cuánto se paga de alquiler en Arco Iris?</a></li>
+<li data-buscar="dinero entra casas renta sueldo ingresos"><a href="#dato-renta">¿Cuánto dinero entra en las casas?</a></li>
+<li data-buscar="gente vive poblacion habitantes vecinos"><a href="#dato-poblacion">¿Cuánta gente vive en Arco Iris?</a></li>
+<li data-buscar="punto limpio trastos residuos tirar muebles sabado"><a href="urbanismo.html#utilizar-hoy">¿Dónde tiro trastos el sábado? Punto limpio móvil</a></li>
+<li data-buscar="obras calle aceras limpieza mantenimiento 500000 presupuesto"><a href="urbanismo.html#hueco-500k-2026">¿Qué calles se van a rehabilitar con los 500.000 €?</a></li>
+<li data-buscar="ayudas rehabilitacion familias 2024"><a href="urbanismo.html#documentadas">¿Qué ayudas de rehabilitación hubo en 2024?</a></li>
+<li data-buscar="servicios cerca equipamientos atencion ciudadana junta"><a href="#servicios">¿Qué servicios tenemos cerca?</a></li>
+<li data-buscar="dinero publico gasto presupuesto inversiones"><a href="#presupuesto">¿En qué se gasta el dinero en mi zona?</a></li>
+<li data-buscar="noticias pasa decisiones asuntos"><a href="#que-esta-pasando">¿Qué está pasando en el barrio?</a></li>
+<li data-buscar="descargar datos csv cita fuente comprobar"><a href="#descargar">¿De dónde sale esta cifra? Descargar y citar</a></li>
+</ul></section>
 <section class="cambios" id="cambios" aria-labelledby="cambios-titulo"><h2 id="cambios-titulo">Cambios desde el último corte</h2><p><strong>Primer corte público, 26 de diciembre de 2026:</strong> ficha de vivienda y coste de vida de Arco Iris y primera ficha de <a href="urbanismo.html">Mi calle</a>. En el próximo corte diremos aquí qué ha cambiado, qué dato nuevo entra y qué hueco se ha cerrado. Sin cambios silenciosos.</p></section>
 <section class="leyenda" id="leyenda" aria-labelledby="leyenda-titulo"><h2 id="leyenda-titulo">Cómo leer las etiquetas</h2><ul>
 <li><span class="label">Dato seguro</span> fuente y fecha claras.</li>
@@ -43,7 +57,6 @@
 <li><span class="label cuenta">Nuestra cuenta</span> cálculo nuestro, enseñado paso a paso.</li>
 <li><span class="label nosabemos">Lo que aún no sabemos</span> hueco visible, con el documento que lo comprobaría.</li>
 </ul></section>
-<div class="hero"><h1>¿Conoces de verdad tu barrio?</h1><p class="big">Tu barrio, contado con datos.</p><p class="big">Arco Iris · Cerro-El Molino · Fuenlabrada</p><p>Descubre qué sabemos de Arco Iris: qué dicen los datos, qué está pasando y qué queda por comprobar.</p><p><strong>Más contexto. Más barrio. Datos que puedes comprobar.</strong></p></div>
 <p>Queremos responder a una pregunta sencilla:</p>
 <p><strong>¿Qué pasa en nuestro barrio, qué sabemos de verdad y cómo afecta a la vida de la gente?</strong></p>
 <p>En esta página lo contamos paso a paso. Sin palabras raras. Y diciendo siempre de dónde sale cada dato.</p>
@@ -226,7 +239,14 @@
 </ol>
 </section>
 
-<section class="contacto" id="contacto"><h2>¿Duda o dato sobre Cerro-El Molino?</h2><p>Si ves un dato mal, tienes un documento que aclara un hueco o quieres pedir un tema, todavía no hay un correo propio del proyecto publicado: es una decisión pendiente y no queremos inventar una dirección ni usar la de otra administración para esto.</p><p>Para gestiones municipales, tu junta de distrito sí tiene correo público: <a href="mailto:jmdcerromolino@ayto-fuenlabrada.es?subject=Consulta%20vecinal%20Cerro-El%20Molino">jmdcerromolino@ayto-fuenlabrada.es</a> (Junta Municipal de Distrito Cerro-El Molino, calle Holanda 2).</p></section>
+<section class="contacto" id="contacto"><h2>¿Duda o dato sobre Cerro-El Molino?</h2><p>Si ves un dato mal, tienes un documento que aclara un hueco o quieres pedir un tema, todavía no hay un correo propio del proyecto publicado: es una decisión pendiente y no queremos inventar una dirección ni usar la de otra administración para esto.</p><h3>¿Qué quieres que investiguemos?</h3><p>Elige un tema o escribe el tuyo. Como aún no hay correo del proyecto, te preparamos el texto para compartirlo por WhatsApp o copiarlo donde quieras. No se envía nada sin que tú lo pulses.</p><div class="chips" role="group" aria-label="Temas para investigar">
+<button type="button" class="chip-tema" aria-pressed="false">Mi calle y aceras</button>
+<button type="button" class="chip-tema" aria-pressed="false">Alquiler y vivienda</button>
+<button type="button" class="chip-tema" aria-pressed="false">Servicios cerca</button>
+<button type="button" class="chip-tema" aria-pressed="false">Dinero público</button>
+<button type="button" class="chip-tema" aria-pressed="false">Qué se cuenta del barrio</button>
+</div><p><label for="tema-propio"><strong>Tu tema, con tus palabras:</strong></label></p><textarea id="tema-propio" style="min-height:90px" placeholder="Por ejemplo: ¿cuándo arreglan las aceras de mi calle?"></textarea><div class="buttons"><a class="btn" id="compartir-tema" href="https://wa.me/?text=Quiero%20que%20Barrio%20a%20Barrio%20investigue%3A%20" target="_blank" rel="noopener">💬 Compartir mi tema por WhatsApp</a><button type="button" id="copiar-tema">📋 Copiar mi tema</button><span id="aviso-tema" aria-live="polite"></span></div>
+<p>Para gestiones municipales, tu junta de distrito sí tiene correo público: <a href="mailto:jmdcerromolino@ayto-fuenlabrada.es?subject=Consulta%20vecinal%20Cerro-El%20Molino">jmdcerromolino@ayto-fuenlabrada.es</a> (Junta Municipal de Distrito Cerro-El Molino, calle Holanda 2).</p></section>
 <footer>
 <p><strong>Tecnología para entender, recordar y proteger.</strong></p>
 </footer>
@@ -266,6 +286,19 @@ document.querySelectorAll('.descargarPng').forEach(function(b){
     }catch(e){ aviso.textContent='No se pudo generar la tarjeta en este navegador'; }
   });
 });
+
+var buscar=document.getElementById('buscar-pregunta');
+if(buscar){var items=[].slice.call(document.querySelectorAll('#lista-preguntas li'));var avisoB=document.getElementById('buscar-aviso');
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+buscar.addEventListener('input',function(){var q=norm(buscar.value.trim());var n=0;
+items.forEach(function(li){var ok=!q||norm(li.dataset.buscar+' '+li.textContent).indexOf(q)>-1;li.style.display=ok?'':'none';if(ok)n++;});
+avisoB.textContent=q?(n?n+' pregunta(s) encontrada(s)':'Sin respuesta todavía: ese hueco también se puede pedir abajo, en ¿Qué quieres que investiguemos?'):'';});}
+var temaPropio=document.getElementById('tema-propio'),compartirTema=document.getElementById('compartir-tema');
+function actualizarTema(){if(!temaPropio||!compartirTema)return;var t=temaPropio.value.trim()||'un tema de mi barrio';compartirTema.href='https://wa.me/?text='+encodeURIComponent('Quiero que Barrio a Barrio investigue: '+t+' https://prismanews.github.io/barrio-a-barrio/#contacto');}
+document.querySelectorAll('.chip-tema').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip-tema').forEach(function(o){o.setAttribute('aria-pressed','false');});c.setAttribute('aria-pressed','true');temaPropio.value=c.textContent;actualizarTema();temaPropio.focus();});});
+if(temaPropio){temaPropio.addEventListener('input',actualizarTema);actualizarTema();}
+var copiarTema=document.getElementById('copiar-tema');
+if(copiarTema){copiarTema.addEventListener('click',async function(){var t='Quiero que Barrio a Barrio investigue: '+(temaPropio.value.trim()||'un tema de mi barrio');var a=document.getElementById('aviso-tema');try{await navigator.clipboard.writeText(t);a.textContent='✅ Tema copiado';}catch(e){temaPropio.focus();temaPropio.select();a.textContent='Texto seleccionado: cópialo a mano';}});}
 </script>
 </body>
 </html>
