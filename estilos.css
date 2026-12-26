@@ -292,6 +292,14 @@ details.tabla-numeros .tablewrap{padding:0 16px 16px}
   .en-investigacion .tema .t{font-size:25px;line-height:1.25}
   .en-investigacion .tema .d{margin-top:6px}
 }
+/* Safari móvil 2026-12-26g: placeholder, WhatsApp y barras del navegador. */
+button,a.btn{gap:10px}
+@media (max-width:600px){
+  html{scroll-padding-bottom:110px}
+  body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  main{padding-bottom:24px}
+  .interpretacion .buttons a.btn{padding:16px 18px;text-align:center}
+}
 @media print{
   body{background:#fff;color:#000}
   .acciones-pagina,.buttons,nav.areas,.tres,.buscador,details.tabla-numeros summary{display:none !important}
