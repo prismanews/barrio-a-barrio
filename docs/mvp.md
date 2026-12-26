@@ -132,3 +132,13 @@ Si en 3 meses no hay uso ni correcciones, o las fuentes RSS caen sin sustituto, 
 - Renta INE 2024 (tabla 31097): 07-005, 13.955 €/persona y 39.908 €/hogar; 07-006, 14.772 € y 40.375 €; Fuenlabrada 14.321 € y 40.350 €.
 - Alquiler SERPAVI 2024 vivienda colectiva vía elaboración secundaria, pendiente verificación oficial directa: 665 €/mes (07-005, 48 testigos) y ≈724 €/mes (07-006, 49 testigos).
 - Detalle, metodología, etiquetas y huecos: `cerro-molino-arco-iris-v0.md`. HTML local de prueba sin publicar: `piloto/index.html`.
+
+## Crítica profesional y niveles (26-12-2026)
+
+Prioridad 1 aplicada en piloto v0: etiqueta «Piloto v0 · Datos en revisión», fecha de actualización visible, portada con 4 datos, navegación a cinco áreas (vivienda activa; resto en investigación), definición precisa de sección censal, tabla móvil en tarjetas sin desplazamiento horizontal y accesibilidad básica. Pendiente prioritario antes de difundir: verificar alquiler SERPAVI en descarga oficial y probar con 5-10 vecinos sin ayuda.
+
+- **Nivel 1 · Entender el barrio:** población, vivienda/coste de vida, datos económicos, fuentes/fechas/limitaciones, descargas y citas.
+- **Nivel 2 · Investigar el barrio:** obras/mantenimiento, limpieza/accesibilidad, equipamientos/servicios, presupuesto/inversión, noticias y decisiones. Sin inventar: fuente y fecha por pieza.
+- **Nivel 3 · Seguimiento ciudadano:** anunciado, aprobado, en ejecución, terminado, pendiente y fuente para comprobarlo.
+
+No ampliar a otros barrios hasta que Arco Iris sea herramienta útil y probada con vecinos.
