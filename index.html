@@ -74,7 +74,10 @@
   nav.areas { background:#fff; border:2px solid #d6cdb8; border-radius:18px; padding:20px 22px; margin:22px 0; }
   nav.areas ul { list-style:none; padding:0; }
   nav.areas li { margin:12px 0; }
-  nav.areas a, nav.areas .pending { display:block; padding:16px; border-radius:12px; font-weight:bold; min-height:60px; }
+  nav.areas a, nav.areas .pending, nav.areas summary { display:block; padding:16px; border-radius:12px; font-weight:bold; min-height:60px; }
+  nav.areas details { background:#f5f0e6; border:2px dashed #78716c; border-radius:12px; }
+  nav.areas summary { cursor:pointer; }
+  nav.areas details p, nav.areas details ul { padding:0 16px; }
   nav.areas a { background:#14532d; color:#fff; }
   nav.areas .pending { background:#f5f0e6; border:2px dashed #78716c; color:#333; }
   .rows { display:grid; gap:16px; }
@@ -150,22 +153,31 @@
 <section aria-labelledby="resumen">
 <h2 id="resumen">Arco Iris, tu barrio explicado con datos</h2>
 <div class="summary">
-<div class="stat"><p class="k">Población · 2022</p><p class="v">3.001</p><p>personas en Arco Iris</p></div>
-<div class="stat"><p class="k">Renta · 2024</p><p class="v">14.459 €</p><p>estimación por persona y año. Cuenta orientativa: mezcla población de 2022 con renta de 2024.</p></div>
-<div class="stat"><p class="k">Alquiler · 2024</p><p class="v">665–724 €</p><p>al mes, medianas por sección. Pendientes de verificar en la fuente oficial.</p></div>
-<div class="stat"><p class="k">Información pendiente</p><p class="v">4 áreas</p><p>por investigar y documentar, sin inventar.</p></div>
+<div class="stat"><p class="k">Población · 2022</p><p class="v">3.001</p><p><strong>3.001 personas</strong> — población registrada en 2022. Es la foto más reciente abierta del barrio, no la de hoy.</p></div>
+<div class="stat"><p class="k">Renta · 2024</p><p class="v">14.459 €</p><p><strong>14.459 €</strong> — renta estimada por persona y año. Cuenta orientativa: mezcla población de 2022 con renta de 2024.</p></div>
+<div class="stat"><p class="k">Alquiler · 2024</p><p class="v">665–724 €</p><p><strong>665–724 € al mes</strong> — medianas de alquiler por sección, pendientes de verificación en la fuente oficial.</p></div>
+<div class="stat"><p class="k">Información pendiente</p><p class="v">3 áreas</p><p><strong>3 áreas</strong> — temas aún por investigar. Urbanismo ya tiene primera ficha; servicios, presupuestos e información local siguen en investigación.</p></div>
 </div>
 </section>
 <nav class="areas" aria-label="Temas de Barrio a Barrio">
 <h2>Elige un tema</h2>
 <ul>
 <li><a href="#vivienda" aria-current="page">1. Vivienda y coste de vida — ficha activa</a></li>
-<li><span class="pending">2. Urbanismo, limpieza, aceras y mantenimiento — en investigación</span></li>
-<li><span class="pending">3. Servicios públicos y atención ciudadana — en investigación</span></li>
-<li><span class="pending">4. Presupuestos, gasto y contratación pública — en investigación</span></li>
-<li><span class="pending">5. Información local y comparación de enfoques — en investigación</span></li>
+<li><a href="urbanismo.html">2. Urbanismo, limpieza, aceras y mantenimiento — primera ficha</a></li>
+<li><details><summary>3. Servicios públicos y atención ciudadana — en investigación. Pulsa para saber qué falta</summary>
+<p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
+<p>Qué sabemos: existe directorio de juntas de distrito y la de Cerro-El Molino está en calle Holanda, 2.</p>
+<p>Documentos que permitirían comprobarlo: guía de recursos por distrito, inventario oficial de equipamientos con fecha, horarios oficiales y tiempos de espera publicados por la administración responsable. Sin eso, no prometemos «tu servicio más cercano» como dato cerrado.</p></details></li>
+<li><details><summary>4. Presupuestos, gasto y contratación pública — en investigación. Pulsa para saber qué falta</summary>
+<p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
+<p>Qué sabemos: hay presupuesto municipal y portal de transparencia; el gasto por distrito solo se puede afirmar si el documento lo localiza.</p>
+<p>Documentos que permitirían comprobarlo: presupuesto pormenorizado, anexo de inversiones, ejecuciones trimestrales y contratos que nombren Cerro-El Molino o Arco Iris. Nunca repartiremos gasto municipal por población como si fuera gasto del barrio.</p></details></li>
+<li><details><summary>5. Información local y comparación de enfoques — en investigación. Pulsa para saber qué falta</summary>
+<p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
+<p>Qué sabemos: hay medios locales y notas municipales, con cobertura fina e irregular del distrito.</p>
+<p>Documentos que permitirían comprobarlo: RSS o archivo fechado de cada medio, notas municipales con fecha y titulares completos para agrupar estilo Prisma. Diremos «sin publicaciones detectadas en los feeds y periodo analizados», nunca omisión deliberada.</p></details></li>
 </ul>
-<p>Las áreas en investigación aún no tienen ficha. No publicamos obras, servicios ni cifras hasta tener fuente y fecha.</p>
+<p>Las áreas en investigación se pueden pulsar: explican qué falta y qué documento lo comprobaría. No publicamos obras, servicios ni cifras hasta tener fuente y fecha.</p>
 </nav>
 
 <section class="card" id="vivienda">
@@ -178,7 +190,7 @@
 <p>Una sección censal es una pequeña zona en la que el INE y otras administraciones organizan los datos de población y estadística. No siempre coincide con los límites que reconocemos como barrio. Arco Iris tiene dos secciones: <strong>07-005</strong> y <strong>07-006</strong>. En una vivían 1.148 personas y en la otra, 1.853.</p>
 </div>
 <p><strong>Junta de distrito:</strong> calle Holanda, 2. Teléfono: 916079084.</p>
-<p class="source">Fuente: padrón municipal del Ayuntamiento de Fuenlabrada, 1 de enero de 2022. Ojo: es de 2022, no de hoy. Sirve para saber qué trozos forman el barrio.</p>
+<p class="source">Fuente: padrón municipal del Ayuntamiento de Fuenlabrada, 1 de enero de 2022. Junta de distrito: <a href="https://www.ayto-fuenlabrada.es/directorio-juntas-municipales-de-distrito">directorio municipal de juntas</a>. Ojo: es de 2022, no de hoy. Sirve para saber qué trozos forman el barrio.</p>
 </section>
 
 <section class="card">
@@ -195,7 +207,7 @@
 <li>En toda Fuenlabrada: <strong>14.321 € al año por persona</strong>.</li>
 </ul>
 <p>Por casa entera, la media fue de 39.908 € en un trozo y de 40.375 € en el otro. En Fuenlabrada, 40.350 €.</p>
-<p class="source">Fuente: INE, Atlas de Distribución de Renta de los Hogares, año 2024.</p>
+<p class="source">Fuente: <a href="https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&amp;cid=1254736177088&amp;idp=1254735976608">INE, Atlas de Distribución de Renta de los Hogares</a>, año 2024.</p>
 </section>
 
 <section class="card">
@@ -218,7 +230,7 @@
 <p>Todavía no lo hemos comprobado en la descarga oficial de SERPAVI. Viene de un trabajo de otra persona con esos datos.</p>
 <p>Además, en cada trozo del barrio solo hay 48 o 49 alquileres contados. Son pocos. Por eso hay que tomarlo como una pista, no como una cifra exacta.</p>
 </div>
-<p class="source">Fuente: SERPAVI, Ministerio de Vivienda, año 2024, pendiente de comprobar en la fuente oficial.</p>
+<p class="source">Fuente: <a href="https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi">SERPAVI, Ministerio de Vivienda</a>, año 2024, pendiente de comprobar en la descarga oficial.</p>
 </section>
 
 <section class="card">

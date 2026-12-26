@@ -23,7 +23,7 @@ Barrio a Barrio nace en el territorio cercano, donde la información puede contr
 - **Ámbito:** Fuenlabrada.
 - **Primera ficha demostrable:** vivienda y coste de vida.
 
-La ficha inicial está en [`index.html`](index.html), con sus datos en [`vivienda-arco-iris-2024.csv`](vivienda-arco-iris-2024.csv).
+La ficha inicial está en [`index.html`](index.html), con sus datos en [`vivienda-arco-iris-2024.csv`](vivienda-arco-iris-2024.csv). Segunda área: [`urbanismo.html`](urbanismo.html), con datos en [`urbanismo-cerro-molino.csv`](urbanismo-cerro-molino.csv).
 
 ## Cinco áreas
 
@@ -52,3 +52,4 @@ El alquiler declarado procedente de SERPAVI se presenta con cautela visible: es 
 
 - [MVP](docs/mvp.md)
 - [Ficha v0 de vivienda en Arco Iris](docs/ficha-vivienda-arco-iris-v0.md)
+- [Ficha v0 de urbanismo en Cerro-El Molino](docs/ficha-urbanismo-cerro-molino-v0.md)
