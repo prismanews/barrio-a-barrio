@@ -13,7 +13,20 @@
 <meta property="og:description" content="3.001 personas (2022), renta estimada 14.459 € (2024) y alquiler 665–724 € con cautela. Datos con fuente, fecha y límites visibles.">
 <meta property="og:url" content="https://prismanews.github.io/barrio-a-barrio/">
 <meta property="og:image" content="https://prismanews.github.io/barrio-a-barrio/tarjetas/tarjeta-poblacion.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="Tarjeta de Barrio a Barrio: 3.001 personas registradas en Arco Iris en 2022">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Conoces de verdad tu barrio? Arco Iris, Fuenlabrada">
+<meta name="twitter:description" content="Datos de Arco Iris con fuente, fecha y límites visibles.">
+<meta name="twitter:image" content="https://prismanews.github.io/barrio-a-barrio/tarjetas/tarjeta-poblacion.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","@id":"https://prismanews.github.io/barrio-a-barrio/#webpage","url":"https://prismanews.github.io/barrio-a-barrio/","name":"Barrio a Barrio — Arco Iris, Cerro-El Molino, Fuenlabrada","description":"Arco Iris explicado con datos comprobables: vivienda, renta, alquiler con cautela y huecos por comprobar.","inLanguage":"es","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Barrio a Barrio","url":"https://prismanews.github.io/barrio-a-barrio/"},"about":{"@type":"Place","name":"Arco Iris, Cerro-El Molino, Fuenlabrada"}},
+{"@type":"Dataset","@id":"https://prismanews.github.io/barrio-a-barrio/#dataset-vivienda","name":"Vivienda y coste de vida en Arco Iris (2024)","description":"Renta INE 2024 por sección censal 07-005 y 07-006 y alquiler mediano declarado SERPAVI 2024 pendiente de contraste con la descarga oficial. Población y correspondencia barrio-secciones: padrón municipal 01-01-2022.","url":"https://prismanews.github.io/barrio-a-barrio/#vivienda","dateModified":"2026-12-26","inLanguage":"es","isAccessibleForFree":true,"spatialCoverage":{"@type":"Place","name":"Arco Iris, Cerro-El Molino, Fuenlabrada"},"temporalCoverage":"2022/2024","variableMeasured":["población padrón 2022","renta neta media por persona 2024","renta neta media por hogar 2024","alquiler mediano declarado 2024 pendiente de verificación"],"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://prismanews.github.io/barrio-a-barrio/vivienda-arco-iris-2024.csv"}}
+]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314532d'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; }
@@ -153,6 +166,10 @@
     td:first-child { font-weight:bold; font-size:23px; }
   }
 
+  [id] { scroll-margin-top: 24px; }
+  .cambios,.leyenda { background:#fff; border:2px solid #d6cdb8; border-radius:18px; padding:20px 22px; margin:22px 0; }
+  .leyenda ul { list-style:none; padding:0; } .leyenda li { margin:10px 0; }
+  .meta-descarga { background:#f5f0e6; border-radius:12px; padding:16px 18px; }
   .hero h1 { font-size:46px; }
   .temas { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0; }
   .tema { display:block; background:#fff; border:3px solid #14532d; border-radius:18px; padding:22px; color:#1a1a1a; text-decoration:none; min-height:120px; }
@@ -174,6 +191,13 @@
 <main id="contenido">
 <p class="tag">Barrio a Barrio · Piloto v0 · Datos en revisión</p>
 <p class="updated">Última actualización: 26 de diciembre de 2026.</p>
+<section class="cambios" id="cambios" aria-labelledby="cambios-titulo"><h2 id="cambios-titulo">Cambios desde el último corte</h2><p><strong>Primer corte público, 26 de diciembre de 2026:</strong> ficha de vivienda y coste de vida de Arco Iris y primera ficha de <a href="urbanismo.html">Mi calle</a>. En el próximo corte diremos aquí qué ha cambiado, qué dato nuevo entra y qué hueco se ha cerrado. Sin cambios silenciosos.</p></section>
+<section class="leyenda" id="leyenda" aria-labelledby="leyenda-titulo"><h2 id="leyenda-titulo">Cómo leer las etiquetas</h2><ul>
+<li><span class="label">Dato seguro</span> fuente y fecha claras.</li>
+<li><span class="label cautela">Dato con cautela</span> pista útil, pendiente de comprobar en la fuente oficial.</li>
+<li><span class="label cuenta">Nuestra cuenta</span> cálculo nuestro, enseñado paso a paso.</li>
+<li><span class="label nosabemos">Lo que aún no sabemos</span> hueco visible, con el documento que lo comprobaría.</li>
+</ul></section>
 <div class="hero"><h1>¿Conoces de verdad tu barrio?</h1><p class="big">Tu barrio, contado con datos.</p><p class="big">Arco Iris · Cerro-El Molino · Fuenlabrada</p><p>Descubre qué sabemos de Arco Iris: qué dicen los datos, qué está pasando y qué queda por comprobar.</p><p><strong>Más contexto. Más barrio. Datos que puedes comprobar.</strong></p></div>
 <p>Queremos responder a una pregunta sencilla:</p>
 <p><strong>¿Qué pasa en nuestro barrio, qué sabemos de verdad y cómo afecta a la vida de la gente?</strong></p>
@@ -192,15 +216,15 @@
 <div class="temas">
 <a class="tema" href="#vivienda"><span class="t">🏠 Vivienda</span><span class="d">¿Cuánto cuesta vivir aquí? Rentas, alquileres y coste de vida. Ficha activa.</span></a>
 <a class="tema" href="urbanismo.html"><span class="t">🚶 Mi calle</span><span class="d">¿Por qué mi calle está así? Obras, aceras, limpieza y mantenimiento. Primera ficha.</span></a>
-<details class="tema"><summary><span class="t">🏥 Servicios</span><span class="d">¿Qué servicios tenemos cerca? Equipamientos y atención ciudadana. En investigación: pulsa para saber qué falta.</span></summary>
+<details class="tema" id="servicios"><summary><span class="t">🏥 Servicios</span><span class="d">¿Qué servicios tenemos cerca? Equipamientos y atención ciudadana. En investigación: pulsa para saber qué falta.</span></summary>
 <p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
 <p>Qué sabemos: la junta de Cerro-El Molino está en calle Holanda, 2.</p>
 <p>Documentos que permitirían comprobarlo: guía de recursos por distrito, inventario oficial de equipamientos con fecha, horarios oficiales y tiempos de espera publicados.</p></details>
-<details class="tema"><summary><span class="t">💶 Dinero público</span><span class="d">¿En qué se gasta el dinero en mi zona? Presupuestos e inversiones. En investigación: pulsa para saber qué falta.</span></summary>
+<details class="tema" id="presupuesto"><summary><span class="t">💶 Dinero público</span><span class="d">¿En qué se gasta el dinero en mi zona? Presupuestos e inversiones. En investigación: pulsa para saber qué falta.</span></summary>
 <p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
 <p>Qué sabemos: hay presupuesto municipal y portal de transparencia; el gasto por distrito solo se afirma si el documento lo localiza.</p>
 <p>Documentos que permitirían comprobarlo: presupuesto pormenorizado, anexo de inversiones, ejecuciones y contratos que nombren Cerro-El Molino o Arco Iris. Nunca repartiremos gasto por población como si fuera gasto del barrio.</p></details>
-<details class="tema"><summary><span class="t">📰 Qué está pasando</span><span class="d">Noticias, decisiones y asuntos del barrio. En investigación: pulsa para saber qué falta.</span></summary>
+<details class="tema" id="que-esta-pasando"><summary><span class="t">📰 Qué está pasando</span><span class="d">Noticias, decisiones y asuntos del barrio. En investigación: pulsa para saber qué falta.</span></summary>
 <p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
 <p>Qué sabemos: hay medios locales y notas municipales, con cobertura fina del distrito.</p>
 <p>Documentos que permitirían comprobarlo: RSS o archivo fechado de cada medio y notas municipales con fecha. Diremos «sin publicaciones detectadas en los feeds y periodo analizados», nunca omisión deliberada.</p></details>
@@ -298,15 +322,16 @@
 <p class="source">Dinero: INE, año 2024. Alquiler: SERPAVI 2024, pendiente de comprobar en la fuente oficial.</p>
 </section>
 
-<section class="card">
+<section class="card" id="falta-comprobar">
 <p class="label nosabemos">Lo que aún no sabemos</p>
 <h2>Lo que nos falta</h2>
 <ul>
-<li>Cuánta gente vive hoy en Arco Iris. El último padrón abierto es de 2022.</li>
-<li>Comprobar el alquiler en la descarga oficial de SERPAVI.</li>
-<li>Cuántas casas hay en cada trozo, para hacer la cuenta sin aproximar.</li>
-<li>Cuánto cuesta comprar una casa en el barrio, con datos fiables.</li>
+<li id="hueco-poblacion-actual"><strong>¿Cuánta gente vive hoy en Arco Iris?</strong> El último padrón abierto es de 2022. Para comprobarlo necesitamos el padrón abierto actualizado por sección o barrio.</li>
+<li id="hueco-alquiler-serpavi"><strong>¿El alquiler es exacto?</strong> Falta comprobarlo en la descarga oficial de SERPAVI.</li>
+<li id="hueco-hogares-seccion"><strong>¿Cuántas casas hay en cada trozo?</strong> Sin ese dato, la cuenta de renta del barrio es aproximada.</li>
+<li id="hueco-precio-compra"><strong>¿Cuánto cuesta comprar una casa en el barrio?</strong> Todavía sin datos fiables por barrio, sin anuncios sueltos.</li>
 </ul>
+<p>Cada hueco tiene su enlace directo, para poder citarlo y seguirlo: por ejemplo, <a href="#hueco-alquiler-serpavi">hueco del alquiler SERPAVI</a>.</p>
 <p>Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p>
 </section>
 
@@ -329,15 +354,19 @@
 <a class="btn" href="https://wa.me/?text=%C2%BFCu%C3%A1nto%20se%20paga%20de%20alquiler%20en%20Arco%20Iris%3F%20665%E2%80%93724%20%E2%82%AC%20al%20mes%20%282024%2C%20dato%20con%20cautela%2C%20pendiente%20de%20verificar%29.%20Barrio%20a%20Barrio%3A%20https%3A//prismanews.github.io/barrio-a-barrio/%23dato-alquiler" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp el dato de alquiler (se abre WhatsApp)">Compartir por WhatsApp</a>
 <button type="button" class="copiarEnlace" aria-label="Copiar enlace al dato de alquiler" data-ancla="dato-alquiler">🔗 Copiar enlace al dato</button></div></div>
 </div><p id="avisoEnlace" aria-live="polite"></p></section>
-<section class="card">
+<section class="card" id="descargar">
 <h2>Descargar y compartir</h2>
-<p>Puedes bajar los números en una tabla. O copiar una frase para citar esta página.</p>
+<p>Puedes bajar los números en una tabla. O copiar una cita corta para redes o la cita completa para prensa.</p>
+<div class="meta-descarga"><p><strong>Datos descargables:</strong> formato CSV (tabla para Excel), 3 filas (secciones 07-005 y 07-006 y Fuenlabrada). Fecha de corte: 26 de diciembre de 2026. Campos: población 2022, renta 2024, alquiler 2024, testigos, cuentas y estado de verificación. <strong>Límite:</strong> el alquiler sigue pendiente de contraste con la descarga oficial SERPAVI; esa advertencia viaja dentro del CSV.</p></div>
 <div class="buttons">
-<a class="btn" href="vivienda-arco-iris-2024.csv" download>⬇ Descargar los datos</a>
-<button id="copiarCita" type="button">📋 Copiar la cita</button>
+<a class="btn" href="vivienda-arco-iris-2024.csv" download>⬇ Descargar los datos (CSV)</a>
+<button type="button" class="copiarCitaBtn" data-target="cita-corta">📋 Copiar cita corta</button>
+<button type="button" class="copiarCitaBtn" data-target="cita">📋 Copiar cita completa</button>
 <span id="aviso" aria-live="polite"></span>
 </div>
-<p><label for="cita"><strong>La cita, por si quieres copiarla a mano:</strong></label></p>
+<p><label for="cita-corta"><strong>Cita corta, para redes:</strong></label></p>
+<textarea id="cita-corta" readonly style="min-height:90px">Arco Iris (Fuenlabrada): 3.001 personas en 2022; renta estimada 14.459 €/persona en 2024; alquiler 665–724 €/mes con cautela, pendiente de verificar. Barrio a Barrio, 26-12-2026: https://prismanews.github.io/barrio-a-barrio/#dato-alquiler</textarea>
+<p><label for="cita"><strong>Cita completa, para prensa o trabajo:</strong></label></p>
 <textarea id="cita" readonly>Barrio a Barrio (piloto v0, datos en revisión, actualizado el 26 de diciembre de 2026). «Vivienda y coste de vida en Arco Iris, Cerro-El Molino (Fuenlabrada)». Renta neta media por persona 2024: 13.955 € (sección 07-005) y 14.772 € (07-006); Fuenlabrada, 14.321 € (INE, Atlas de Distribución de Renta de los Hogares, tabla 31097). Alquiler mediano declarado 2024: 665 €/mes y ≈724 €/mes, 48–49 testigos por sección (SERPAVI/MIVAU vía elaboración secundaria, pendiente de contraste con la descarga oficial). Correspondencia barrio–secciones y población: padrón municipal 01-01-2022, datos abiertos del Ayuntamiento de Fuenlabrada.</textarea>
 </section>
 
@@ -357,21 +386,11 @@
 </footer>
 </main>
 <script>
-document.getElementById('copiarCita').addEventListener('click', async () => {
-  const texto = document.getElementById('cita').value;
-  const aviso = document.getElementById('aviso');
-  try {
-    await navigator.clipboard.writeText(texto);
-    aviso.textContent = '✅ Cita copiada';
-  } catch (e) {
-    const t = document.getElementById('cita');
-    t.focus(); t.select();
-    if (t.setSelectionRange) t.setSelectionRange(0, texto.length);
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
-    aviso.textContent = ok ? '✅ Cita copiada' : 'Texto seleccionado: cópialo a mano';
-  }
-});
+document.querySelectorAll('.copiarCitaBtn').forEach(function(b){b.addEventListener('click',async function(){
+  var t=document.getElementById(b.dataset.target); var texto=t.value; var aviso=document.getElementById('aviso');
+  try{await navigator.clipboard.writeText(texto);aviso.textContent='✅ Cita copiada';}
+  catch(e){t.focus();t.select();if(t.setSelectionRange)t.setSelectionRange(0,texto.length);var ok=false;try{ok=document.execCommand('copy');}catch(e2){}aviso.textContent=ok?'✅ Cita copiada':'Texto seleccionado: cópialo a mano';}
+});});
 
 document.querySelectorAll('.copiarEnlace').forEach(function(b){
   b.addEventListener('click', async function(){
