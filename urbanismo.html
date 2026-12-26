@@ -29,16 +29,17 @@
 ]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314532d'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilos.css?v=20261226b">
+<link rel="stylesheet" href="estilos.css?v=20261226c">
 <style>.tarjetas{grid-template-columns:repeat(2,1fr)}@media(max-width:600px){.tarjetas{grid-template-columns:1fr}}</style>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a><main id="contenido">
 <p class="tag">Barrio a Barrio · Piloto v0 · Datos en revisión</p>
 <p><strong>Última actualización: 26 de diciembre de 2026.</strong></p>
-<h1>Urbanismo, limpieza, aceras y mantenimiento</h1>
-<p><strong>Cerro-El Molino y Arco Iris, Fuenlabrada.</strong></p>
+<div class="hero"><h1>Urbanismo, limpieza, aceras y mantenimiento</h1>
+<p class="big">Cerro-El Molino y Arco Iris, Fuenlabrada.</p>
 <p><a href="index.html">← Volver a la portada y a vivienda</a></p>
-<p>Esta ficha se lee en tres partes, para no mezclar lo de hoy con lo de otros años. Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p>
+<p>Esta ficha se lee en tres partes, para no mezclar lo de hoy con lo de otros años. Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p></div>
+<section class="acciones-pagina" aria-labelledby="acciones-pagina-titulo"><h2 id="acciones-pagina-titulo">Compartir o guardar esta ficha</h2><p>Envíasela a una vecina, copia el enlace o guárdala en papel o PDF. El dato viaja con su año, su fuente y su cautela.</p><div class="buttons"><button type="button" data-compartir-pagina data-titulo="Mi calle — Cerro-El Molino y Arco Iris" data-texto="Mi calle en Cerro-El Molino: punto limpio móvil los sábados en Islas Británicas esquina Islandia, confirma antes de ir; 500.000 € conjuntos en presupuesto 2026 sin desglose por calles." data-url="https://prismanews.github.io/barrio-a-barrio/urbanismo.html">📤 Compartir esta ficha</button><button type="button" class="btn-claro" data-copiar-enlace-pagina data-url="https://prismanews.github.io/barrio-a-barrio/urbanismo.html">📋 Copiar enlace</button><button type="button" class="btn-claro" data-imprimir-pagina>🖨️ Imprimir o guardar PDF</button></div><p class="aviso-acciones" id="aviso-acciones-pagina" role="status" aria-live="polite" aria-atomic="true"></p></section>
 <section class="resumen" id="resumen" aria-labelledby="resumen-titulo"><h2 id="resumen-titulo">En tres líneas, para decidir</h2>
 <p><strong>Si vas a tirar trastos:</strong> punto limpio móvil los sábados por la mañana en Islas Británicas esquina Islandia; confirma antes de ir.</p>
 <p><strong>Si buscas ayudas:</strong> en 2024 hubo rehabilitación en el distrito, 744 familias y 2,4 M€; hoy no consta convocatoria nueva en esta ficha.</p>
@@ -160,5 +161,60 @@ document.querySelectorAll('.descargarPng').forEach(btn=>btn.addEventListener('cl
  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=btn.dataset.nombre;a.click();aviso.textContent='✅ Tarjeta PNG descargada';},'image/png');
  }catch(e){aviso.textContent='No se pudo generar la tarjeta en este navegador';}
 }));
+
+/* Compartir nativo, copiar enlace e imprimir. Sin librerías; aviso accesible siempre. */
+(function(){
+  var aviso=document.getElementById('aviso-acciones-pagina');
+  function decir(msg){ if(aviso) aviso.textContent=msg; }
+  function copiarTexto(texto){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(texto).then(function(){return true;}).catch(function(){return copiarFallback(texto);});
+    }
+    return Promise.resolve(copiarFallback(texto));
+  }
+  function copiarFallback(texto){
+    var area=document.createElement('textarea');
+    area.value=texto;
+    area.setAttribute('readonly','');
+    area.style.position='fixed';
+    area.style.opacity='0';
+    document.body.appendChild(area);
+    area.select();
+    if(area.setSelectionRange) area.setSelectionRange(0,area.value.length);
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  document.querySelectorAll('[data-compartir-pagina]').forEach(function(b){
+    b.addEventListener('click',async function(){
+      var datos={title:b.dataset.titulo||document.title,text:b.dataset.texto||'',url:b.dataset.url||location.href};
+      if(navigator.share){
+        try{
+          await navigator.share(datos);
+          decir('✅ Gracias por compartir esta ficha.');
+          return;
+        }catch(e){
+          if(e && e.name==='AbortError'){ decir('Compartir cancelado. No se ha enviado nada.'); return; }
+        }
+      }
+      var ok=await copiarTexto(datos.url);
+      decir(ok?'✅ Enlace copiado. Pégalo donde quieras compartirlo.':'Copia este enlace: '+datos.url);
+    });
+  });
+  document.querySelectorAll('[data-copiar-enlace-pagina]').forEach(function(b){
+    b.addEventListener('click',async function(){
+      var url=b.dataset.url||location.href;
+      var ok=await copiarTexto(url);
+      decir(ok?'✅ Enlace copiado: '+url:'Copia este enlace: '+url);
+    });
+  });
+  document.querySelectorAll('[data-imprimir-pagina]').forEach(function(b){
+    b.addEventListener('click',function(){
+      decir('Abriendo imprimir o guardar como PDF…');
+      window.print();
+    });
+  });
+})();
 </script>
 </body></html>

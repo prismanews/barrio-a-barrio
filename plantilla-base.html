@@ -7,15 +7,16 @@
 <title>Plantilla de ficha — Barrio a Barrio</title>
 <meta name="description" content="Plantilla interna de ficha: respuesta en 10 segundos, qué significa y compruébalo, con etiquetas y huecos visibles.">
 <meta name="theme-color" content="#14532d">
-<link rel="stylesheet" href="estilos.css?v=20261226b">
+<link rel="stylesheet" href="estilos.css?v=20261226c">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <main id="contenido">
 <p class="tag">Barrio a Barrio · Piloto v0 · Datos en revisión</p>
 <p class="updated">Última actualización: [fecha].</p>
-<h1>[Pregunta de vecina: ¿qué quieres saber?]</h1>
-<p><strong>[Barrio, distrito, Fuenlabrada.]</strong> Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p>
+<div class="hero"><h1>[Pregunta de vecina: ¿qué quieres saber?]</h1>
+<p class="big">[Barrio, distrito, Fuenlabrada.]</p><p>Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p></div>
+<section class="acciones-pagina" aria-labelledby="acciones-pagina-titulo"><h2 id="acciones-pagina-titulo">Compartir o guardar esta ficha</h2><p>Envíasela a una vecina, copia el enlace o guárdala en papel o PDF. El dato viaja con su año, su fuente y su cautela.</p><div class="buttons"><button type="button" data-compartir-pagina data-titulo="[Título de la ficha] — Barrio a Barrio" data-texto="[Dato con año, fuente y cautela.]" data-url="https://prismanews.github.io/barrio-a-barrio/[slug].html">📤 Compartir esta ficha</button><button type="button" class="btn-claro" data-copiar-enlace-pagina data-url="https://prismanews.github.io/barrio-a-barrio/[slug].html">📋 Copiar enlace</button><button type="button" class="btn-claro" data-imprimir-pagina>🖨️ Imprimir o guardar PDF</button></div><p class="aviso-acciones" id="aviso-acciones-pagina" role="status" aria-live="polite" aria-atomic="true"></p></section>
 <section class="cambios"><h2>Cambios desde el último corte</h2><p>[Qué ha cambiado, qué dato entra y qué hueco se cierra. Sin cambios silenciosos.]</p></section>
 <section class="leyenda"><h2>Cómo leer las etiquetas</h2><ul>
 <li><span class="label">Dato seguro</span> fuente y fecha claras.</li>
@@ -33,5 +34,61 @@
 <section class="card"><h2>Lo que aún no sabemos</h2><ul><li id="hueco-ejemplo"><strong>[Pregunta]</strong> Para comprobarlo necesitamos: [documento concreto].</li></ul></section>
 <footer><p><strong>Tecnología para entender, recordar y proteger.</strong></p></footer>
 </main>
+<script>
+/* Compartir nativo, copiar enlace e imprimir. Sin librerías; aviso accesible siempre. */
+(function(){
+  var aviso=document.getElementById('aviso-acciones-pagina');
+  function decir(msg){ if(aviso) aviso.textContent=msg; }
+  function copiarTexto(texto){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(texto).then(function(){return true;}).catch(function(){return copiarFallback(texto);});
+    }
+    return Promise.resolve(copiarFallback(texto));
+  }
+  function copiarFallback(texto){
+    var area=document.createElement('textarea');
+    area.value=texto;
+    area.setAttribute('readonly','');
+    area.style.position='fixed';
+    area.style.opacity='0';
+    document.body.appendChild(area);
+    area.select();
+    if(area.setSelectionRange) area.setSelectionRange(0,area.value.length);
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  document.querySelectorAll('[data-compartir-pagina]').forEach(function(b){
+    b.addEventListener('click',async function(){
+      var datos={title:b.dataset.titulo||document.title,text:b.dataset.texto||'',url:b.dataset.url||location.href};
+      if(navigator.share){
+        try{
+          await navigator.share(datos);
+          decir('✅ Gracias por compartir esta ficha.');
+          return;
+        }catch(e){
+          if(e && e.name==='AbortError'){ decir('Compartir cancelado. No se ha enviado nada.'); return; }
+        }
+      }
+      var ok=await copiarTexto(datos.url);
+      decir(ok?'✅ Enlace copiado. Pégalo donde quieras compartirlo.':'Copia este enlace: '+datos.url);
+    });
+  });
+  document.querySelectorAll('[data-copiar-enlace-pagina]').forEach(function(b){
+    b.addEventListener('click',async function(){
+      var url=b.dataset.url||location.href;
+      var ok=await copiarTexto(url);
+      decir(ok?'✅ Enlace copiado: '+url:'Copia este enlace: '+url);
+    });
+  });
+  document.querySelectorAll('[data-imprimir-pagina]').forEach(function(b){
+    b.addEventListener('click',function(){
+      decir('Abriendo imprimir o guardar como PDF…');
+      window.print();
+    });
+  });
+})();
+</script>
 </body>
 </html>

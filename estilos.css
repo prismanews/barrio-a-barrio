@@ -189,3 +189,65 @@ button:active,a.btn:active{transform:scale(.98)}
 .chips button{background:#fff;color:#14532d}
 .chips button[aria-pressed="true"]{background:#14532d;color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tema,button,a.btn,.stat{transition:none}.tema:hover{transform:none}}
+
+
+/* Mejora visual e interactiva 2026-12-26c: degradado, profundidad y acciones de página.
+   Sin librerías. Se mantiene letra grande, alto contraste y botones >=60px para mayores. */
+.hero{
+  background:linear-gradient(135deg,#0b4f6c 0%,#14532d 78%);
+  color:#fff;
+  border-radius:22px;
+  padding:30px 26px;
+  margin:18px 0 22px;
+  box-shadow:0 14px 34px rgba(11,79,108,.28);
+}
+.hero h1{margin-top:0}
+.hero p{max-width:38em}
+.hero a{color:#fff;text-underline-offset:4px}
+.card,.stat,.tema,.resumen,.buscador,.cambios,.leyenda,.contacto,nav.areas,.gancho,.rapida{
+  box-shadow:0 8px 24px rgba(26,26,26,.10);
+}
+.card,.resumen,.buscador,.cambios,.leyenda,.contacto{border-radius:20px}
+.stat,.tema{transition:transform .15s ease,box-shadow .15s ease}
+.stat:hover,.stat:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,83,45,.18)}
+.acciones-pagina{
+  background:#fff;
+  border:3px solid #0b4f6c;
+  border-radius:20px;
+  padding:20px 22px;
+  margin:22px 0;
+  box-shadow:0 8px 24px rgba(11,79,108,.14);
+}
+.acciones-pagina h2{margin-bottom:8px}
+.acciones-pagina .buttons{margin:14px 0 0}
+button.btn-claro,a.btn-claro{
+  background:#fff;
+  color:#0b4f6c;
+  border-color:#0b4f6c;
+}
+button.btn-claro:hover,a.btn-claro:hover{background:#eef6ee}
+.aviso-acciones{
+  min-height:1.5em;
+  font-weight:bold;
+  color:#14532d;
+  margin:12px 0 0;
+}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:4px solid #1e40af;
+  outline-offset:3px;
+}
+@media(max-width:600px){
+  .hero{padding:24px 18px;border-radius:18px}
+  .acciones-pagina{padding:18px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stat,.tema,button,a.btn{transition:none}
+  .stat:hover,.tema:hover{transform:none}
+}
+@media print{
+  .acciones-pagina,.buttons,nav.areas,.tres,.buscador{display:none !important}
+  .hero{background:#fff;color:#000;box-shadow:none;border:2px solid #000}
+  .hero a{color:#000}
+  .card,.stat,.resumen,.cambios,.leyenda,.contacto{box-shadow:none;break-inside:avoid}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:15px;word-break:break-all}
+}
