@@ -29,12 +29,12 @@
 ]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314532d'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilos.css?v=20261226j">
+<link rel="stylesheet" href="estilos.css?v=20261226k">
 <style>.tarjetas{grid-template-columns:repeat(2,1fr)}@media(max-width:600px){.tarjetas{grid-template-columns:1fr}}</style>
 </head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a><main id="contenido">
 <p class="tag">Barrio a Barrio · Piloto v0 · Datos en revisión</p>
-<p><strong>Última actualización: 26 de diciembre de 2026.</strong></p>
+<p><strong>Última actualización: 26/12/2026.</strong> <span class="label cautela">Estado de la ficha: en revisión</span></p>
 <div class="hero"><h1>Mi calle</h1><p><strong>Cerro-El Molino · Arco Iris</strong> — urbanismo, limpieza y aceras. <a href="index.html">← Portada</a></p></div>
 <section class="resumen" id="de-un-vistazo" aria-labelledby="vistazo-titulo"><h2 id="vistazo-titulo">De un vistazo · menos de un minuto</h2>
 <div class="vistazo">
@@ -55,7 +55,13 @@
 <li><span class="tiempo pres2026">● Presupuesto 2026</span> dinero aprobado, aún sin desglose por calle.</li>
 <li><span class="tiempo act2024">● Actuación 2024</span> pasó en 2024; no es de hoy.</li>
 <li><span class="tiempo pendiente">● Pendiente de verificar</span> falta el documento que lo comprueba.</li>
-</ul><p><strong>Registro:</strong> campos id, zona, categoria, estado, fecha_corte, fuente_url, fuente_nombre, fecha_fuente, ultima_revision, publicable, origen, resumen y aviso_no_oficial. Solo se publica lo revisado y publicable; origen vecinal solo tras revisión. Descargas: <a href="avisos-urbanismo.json">JSON</a> · <a href="avisos-urbanismo.csv">CSV</a> · <a href="avisos-urbanismo-esquema.json">esquema</a>.</p></section>
+</ul><p><strong>Registro:</strong> campos id, zona, categoria, estado, fecha_corte, fuente_url, fuente_nombre, fecha_fuente, ultima_revision, publicable, origen, resumen y aviso_no_oficial. Solo se publica lo revisado y publicable; origen vecinal solo tras revisión. Descargas del mismo corte (26/12/2026): <a href="avisos-urbanismo.json" download>JSON</a> · <a href="avisos-urbanismo.csv" download>CSV</a> · <a href="avisos-urbanismo-esquema.json" download>esquema</a>.</p>
+<h3>Criterios de publicación y exclusión</h3><ul>
+<li>Solo se publica lo revisado y marcado publicable; ningún aviso vecinal se autopublica.</li>
+<li>Sin fuente verificable enlazada no se marca «Confirmado».</li>
+<li>Se excluyen datos personales, portales exactos de terceros, acusaciones sin contrastar y ubicaciones sensibles.</li>
+<li>Un hueco se publica como hueco, nunca como cero ni como «no pasa nada».</li>
+<li>Correcciones y cambios de estado se fechan en el siguiente corte, sin cambios silenciosos.</li></ul></section>
 </details>
 <nav class="tres" aria-label="Tres partes de esta ficha">
 <a href="#utilizar-hoy">1. Qué puedes utilizar hoy<span>Punto limpio móvil y tu junta de distrito.</span></a>
@@ -85,12 +91,21 @@
 </section>
 <section class="card" id="registro" aria-labelledby="registro-titulo"><h2 id="registro-titulo">Registro de Mi calle</h2>
 <p>Estados: <strong>Confirmado</strong> (fuente verificada) · <strong>En comprobación</strong> · <strong>Pendiente</strong> (sin fuente aún) · <strong>Actualizado</strong> (cambio fechado). Registro curado a mano: <strong>nada vecinal se autopublica</strong>.</p>
+<p id="registro-corte">Fecha de corte del registro: 26/12/2026.</p>
+<div class="contadores" aria-label="Contadores por estado">
+<div class="contador"><span class="k">🟢 Confirmado</span><strong id="cnt-confirmado">–</strong></div>
+<div class="contador"><span class="k">🟠 En comprobación</span><strong id="cnt-comprobacion">–</strong></div>
+<div class="contador"><span class="k">⚪ Pendiente</span><strong id="cnt-pendiente">–</strong></div>
+<div class="contador"><span class="k">🔵 Actualizado</span><strong id="cnt-actualizado">–</strong></div>
+</div>
+<p class="warn" id="registro-fallback" role="status" hidden>⚠️ No se pudo cargar el archivo del registro: se muestra una copia de respaldo incrustada en esta página, del corte 26/12/2026. Las descargas siguen siendo el JSON y el CSV del mismo corte.</p>
 <div class="filtros">
 <label>Categoría <select id="filtro-categoria"><option value="">Todas</option><option value="aceras">Aceras</option><option value="limpieza">Limpieza</option><option value="alumbrado">Alumbrado</option><option value="mobiliario">Mobiliario</option><option value="obras">Obras</option><option value="accesibilidad">Accesibilidad</option><option value="punto-limpio">Punto limpio</option></select></label>
 <label>Estado <select id="filtro-estado"><option value="">Todos</option><option>Confirmado</option><option>En comprobación</option><option>Pendiente</option><option>Actualizado</option></select></label>
+<label>Zona <select id="filtro-zona"><option value="">Todas</option><option>Arco Iris</option><option>Cerro-El Molino</option></select></label>
 </div>
-<p id="registro-cuenta" aria-live="polite"></p>
-<ul class="registro-lista" id="registro-lista"></ul>
+<p id="registro-cuenta" role="status" aria-live="polite" aria-atomic="true"></p>
+<ul class="registro-lista" id="registro-lista" aria-label="Entradas del registro filtradas"></ul>
 <noscript><p>Sin JavaScript: descarga el <a href="avisos-urbanismo.csv">CSV del registro</a> o el <a href="avisos-urbanismo.json">JSON</a>. Punto limpio en comprobación; rehabilitación 2024 confirmada; obras y aceras pendientes.</p></noscript>
 <div class="buttons"><a class="btn btn-claro" href="avisos-urbanismo.json" download>⬇ JSON</a><a class="btn btn-claro" href="avisos-urbanismo.csv" download>⬇ CSV</a><a class="btn btn-claro" href="avisos-urbanismo-esquema.json" download>⬇ Esquema</a></div>
 </section>
@@ -165,7 +180,7 @@
 </section>
 </details>
 <section class="card" id="comunicar" aria-labelledby="comunicar-titulo"><h2 id="comunicar-titulo">Comunicar una incidencia</h2>
-<p><strong>Esto no es una reclamación oficial ante el Ayuntamiento</strong> ni se publica automáticamente. Prepara aquí un borrador privado, cópialo y envíalo por el canal que elijas; se revisará antes de que conste en el registro, sin datos personales ni acusaciones sin contrastar.</p>
+<p><strong>Esto no es una reclamación oficial ante el Ayuntamiento</strong> ni se publica automáticamente. Todavía <strong>no hay un canal de recepción del proyecto</strong>: este botón solo copia un borrador en tu dispositivo, no envía nada a nadie. Guárdalo para cuando exista buzón, o usa el correo de la junta solo si es una gestión municipal. Nada constará en el registro sin revisión previa, sin datos personales ni acusaciones sin contrastar.</p>
 <div class="filtros">
 <label>Categoría <select id="inc-categoria"><option>aceras</option><option>limpieza</option><option>alumbrado</option><option>mobiliario</option><option>obras</option><option>accesibilidad</option><option>punto-limpio</option></select></label>
 <label>Zona <select id="inc-zona"><option>Arco Iris</option><option>Cerro-El Molino</option><option>Arco Iris / Cerro-El Molino</option></select></label>
@@ -248,27 +263,60 @@ document.querySelectorAll('.descargarPng').forEach(btn=>btn.addEventListener('cl
   });
 })();
 
-/* Registro Mi calle: lee avisos-urbanismo.json, filtra, solo publicable. */
+/* Registro Mi calle: JSON local, render seguro con textContent, URL validada, fallback avisado. */
 (function(){
  var lista=document.getElementById('registro-lista');if(!lista)return;
- function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
- var fc=document.getElementById('filtro-categoria'),fe=document.getElementById('filtro-estado'),cuenta=document.getElementById('registro-cuenta'),datos=[];
- function pintar(){
-  var vis=datos.filter(function(a){return a.publicable&&(!fc.value||a.categoria===fc.value)&&(!fe.value||a.estado===fe.value);});
-  cuenta.textContent=vis.length+' de '+datos.length+' entradas publicables · corte 26-12-2026';
-  lista.innerHTML=vis.map(function(a){
-   var fuente=a.fuente_url?'<a href="'+esc(a.fuente_url)+'" referrerpolicy="no-referrer">Fuente</a>'+(a.fuente_nombre?' · '+esc(a.fuente_nombre):''):'Sin fuente enlazada todavía';
-   return '<li><span class="label'+(a.estado==='Pendiente'?' nosabemos':a.estado==='En comprobación'?' cautela':'')+'">'+esc(a.estado)+'</span> <strong>'+esc(a.categoria)+'</strong> · '+esc(a.zona)+'<br>'+esc(a.resumen)+'<br><span class="source">'+fuente+' · revisión '+esc(a.ultima_revision)+' · origen '+esc(a.origen)+'</span></li>';
-  }).join('')||'<li>Sin entradas con ese filtro.</li>';
+ var RESPALDO={"fecha_corte": "2026-12-26", "avisos": [{"id": "punto-limpio-sabado-islas-britanicas", "zona": "Arco Iris / Cerro-El Molino", "categoria": "punto-limpio", "estado": "En comprobación", "fecha_corte": "2026-12-26", "fuente_url": "https://www.ayto-fuenlabrada.es/web/portal/w/puntos-limpios", "fuente_nombre": "Ayuntamiento de Fuenlabrada — Puntos limpios (pendiente de enlazar y contrastar en esta ficha)", "fecha_fuente": null, "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Punto limpio móvil los sábados por la mañana en Islas Británicas esquina Islandia (9:00–13:45 en invierno). Confirmar antes de ir; en comprobación hasta enlazar la fuente oficial en esta ficha.", "aviso_no_oficial": true}, {"id": "punto-limpio-martes-grecia", "zona": "Cerro-El Molino", "categoria": "punto-limpio", "estado": "En comprobación", "fecha_corte": "2026-12-26", "fuente_url": "https://www.ayto-fuenlabrada.es/web/portal/w/puntos-limpios", "fuente_nombre": "Ayuntamiento de Fuenlabrada — Puntos limpios (pendiente de enlazar y contrastar en esta ficha)", "fecha_fuente": null, "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Punto limpio móvil los martes en calle Grecia 27, mañanas y tardes. Confirmar antes de ir; en comprobación hasta enlazar la fuente oficial en esta ficha.", "aviso_no_oficial": true}, {"id": "punto-limpio-domingo-italia", "zona": "Cerro-El Molino", "categoria": "punto-limpio", "estado": "En comprobación", "fecha_corte": "2026-12-26", "fuente_url": "https://www.ayto-fuenlabrada.es/web/portal/w/puntos-limpios", "fuente_nombre": "Ayuntamiento de Fuenlabrada — Puntos limpios (pendiente de enlazar y contrastar en esta ficha)", "fecha_fuente": null, "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Punto limpio móvil los domingos por la mañana en calle Italia junto a la glorieta con Rumanía. Confirmar antes de ir; en comprobación hasta enlazar la fuente oficial en esta ficha.", "aviso_no_oficial": true}, {"id": "punto-limpio-cambio-ubicacion", "zona": "Arco Iris / Cerro-El Molino", "categoria": "punto-limpio", "estado": "En comprobación", "fecha_corte": "2026-12-26", "fuente_url": "https://www.ayto-fuenlabrada.es/web/portal/w/puntos-limpios", "fuente_nombre": "Ayuntamiento de Fuenlabrada — Puntos limpios (pendiente de enlazar y contrastar en esta ficha)", "fecha_fuente": null, "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "La parada del sábado consta ahora en Islas Británicas esquina Islandia; antes estaba en calle Dinamarca. El inventario de datos abiertos de 2022 difiere: manda la página municipal vigente.", "aviso_no_oficial": true}, {"id": "rehabilitacion-2024-distrito", "zona": "Cerro-El Molino", "categoria": "obras", "estado": "Confirmado", "fecha_corte": "2026-12-26", "fuente_url": "https://www.ayto-fuenlabrada.es/web/portal/w/ayudas-rehabilitacion-viviendas-en-el-distrito-de-cerro-el-molino-20122024", "fuente_nombre": "Ayuntamiento de Fuenlabrada — nota de ayudas de rehabilitación", "fecha_fuente": "2024-12-20", "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Ayudas de rehabilitación 2024: 744 familias y 2,4 M€ en el distrito, actuación total 8 M€. Sin listado por edificio o calle.", "aviso_no_oficial": true}, {"id": "presupuesto-2026-500k-desglose", "zona": "Cerro-El Molino", "categoria": "obras", "estado": "En comprobación", "fecha_corte": "2026-12-26", "fuente_url": "https://www.ayto-fuenlabrada.es/web/portal/w/presupuesto-aprobado-definitivamente-por-el-ayuntamiento-de-fuenlabrada-19-12-2025", "fuente_nombre": "Ayuntamiento de Fuenlabrada — presupuesto 2026 aprobado definitivamente", "fecha_fuente": "2025-12-19", "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "500.000 € conjuntos en presupuesto 2026 para rehabilitación de Cerro-El Molino y colegios. Falta el anexo de inversiones: qué parte y qué calles.", "aviso_no_oficial": true}, {"id": "pintadas-2024-desglose", "zona": "Cerro-El Molino", "categoria": "limpieza", "estado": "En comprobación", "fecha_corte": "2026-12-26", "fuente_url": "https://www.ayto-fuenlabrada.es/w/limpieza-de-pintadas-04032025", "fuente_nombre": "Ayuntamiento de Fuenlabrada — limpieza de pintadas", "fecha_fuente": "2025-03-04", "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Campaña intensiva de pintadas en Cerro-El Molino en 2024; cifras municipales sin desglose por distrito ni barrio.", "aviso_no_oficial": true}, {"id": "obras-arco-iris-hoy", "zona": "Arco Iris", "categoria": "obras", "estado": "Pendiente", "fecha_corte": "2026-12-26", "fuente_url": null, "fuente_nombre": null, "fecha_fuente": null, "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Sin listado oficial de obras previstas o en marcha en Arco Iris con calle, fecha y estado. No se afirma que no haya obras.", "aviso_no_oficial": true}, {"id": "aceras-limpieza-accesibilidad-calle", "zona": "Arco Iris", "categoria": "aceras", "estado": "Pendiente", "fecha_corte": "2026-12-26", "fuente_url": null, "fuente_nombre": null, "fecha_fuente": null, "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Estado de aceras, limpieza y accesibilidad calle a calle hoy: no consta en datos abiertos. Los informes calle a calle conocidos son de 2022.", "aviso_no_oficial": true}, {"id": "alumbrado-mobiliario-estado", "zona": "Arco Iris / Cerro-El Molino", "categoria": "alumbrado", "estado": "Pendiente", "fecha_corte": "2026-12-26", "fuente_url": null, "fuente_nombre": null, "fecha_fuente": null, "ultima_revision": "2026-12-26", "publicable": true, "origen": "documental", "resumen": "Sin inventario fechado de alumbrado y mobiliario urbano del piloto. Los avisos vecinales se revisan antes de publicar; ninguno se autopublica.", "aviso_no_oficial": true}]};
+ var fc=document.getElementById('filtro-categoria'),fe=document.getElementById('filtro-estado'),fz=document.getElementById('filtro-zona'),
+     cuenta=document.getElementById('registro-cuenta'),corte=document.getElementById('registro-corte'),
+     avisoFallback=document.getElementById('registro-fallback'),datos=[],fechaCorte='2026-12-26';
+ function fechaLegible(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||''));return m?m[3]+'/'+m[2]+'/'+m[1]:String(iso||'sin fecha');}
+ function urlSegura(u){try{var x=new URL(String(u));return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
+ function texto(tag,txt,clase){var e=document.createElement(tag);if(clase)e.className=clase;e.textContent=txt==null?'':String(txt);return e;}
+ function contadores(){
+  var c={'Confirmado':0,'En comprobación':0,'Pendiente':0,'Actualizado':0};
+  datos.forEach(function(a){if(a.publicable&&c.hasOwnProperty(a.estado))c[a.estado]++;});
+  document.getElementById('cnt-confirmado').textContent=c['Confirmado'];
+  document.getElementById('cnt-comprobacion').textContent=c['En comprobación'];
+  document.getElementById('cnt-pendiente').textContent=c['Pendiente'];
+  document.getElementById('cnt-actualizado').textContent=c['Actualizado'];
  }
- fc.addEventListener('change',pintar);fe.addEventListener('change',pintar);
- fetch('avisos-urbanismo.json').then(function(r){return r.json();}).then(function(d){datos=d.avisos||[];pintar();}).catch(function(){cuenta.textContent='No se pudo cargar el registro; descarga el CSV.';});
+ function pintar(){
+  contadores();
+  corte.textContent='Fecha de corte del registro: '+fechaLegible(fechaCorte)+'.';
+  var vis=datos.filter(function(a){return a.publicable&&(!fc.value||a.categoria===fc.value)&&(!fe.value||a.estado===fe.value)&&(!fz.value||String(a.zona||'').indexOf(fz.value)>-1);});
+  var total=datos.filter(function(a){return a.publicable;}).length;
+  cuenta.textContent=vis.length+' de '+total+' entradas publicables · corte '+fechaLegible(fechaCorte)+(fc.value||fe.value||fz.value?' · filtros aplicados':'');
+  lista.replaceChildren();
+  if(!vis.length){lista.appendChild(texto('li','Sin entradas con ese filtro.'));return;}
+  vis.forEach(function(a){
+   var li=document.createElement('li');
+   var clase='label'+(a.estado==='Pendiente'?' nosabemos':a.estado==='En comprobación'?' cautela':'');
+   li.appendChild(texto('span',a.estado,clase));li.appendChild(document.createTextNode(' '));
+   li.appendChild(texto('strong',a.categoria));li.appendChild(document.createTextNode(' · '+(a.zona||'')));
+   li.appendChild(document.createElement('br'));li.appendChild(document.createTextNode(a.resumen||''));
+   li.appendChild(document.createElement('br'));
+   var fuente=document.createElement('span');fuente.className='source';
+   var url=urlSegura(a.fuente_url);
+   if(url){var enlace=document.createElement('a');enlace.href=url;enlace.rel='noopener noreferrer';enlace.referrerPolicy='no-referrer';enlace.textContent='Fuente oficial';fuente.appendChild(enlace);
+     if(a.fuente_nombre)fuente.appendChild(document.createTextNode(' · '+a.fuente_nombre));}
+   else fuente.appendChild(document.createTextNode(a.fuente_url?'Fuente no enlazada: dirección no válida':'Sin fuente enlazada todavía'));
+   fuente.appendChild(document.createTextNode(' · revisión '+fechaLegible(a.ultima_revision)+' · origen '+(a.origen||'sin indicar')));
+   li.appendChild(fuente);lista.appendChild(li);
+  });
+ }
+ [fc,fe,fz].forEach(function(el){el.addEventListener('change',pintar);});
+ fetch('avisos-urbanismo.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(d){if(!d||!Array.isArray(d.avisos))throw new Error('formato');datos=d.avisos;fechaCorte=d.fecha_corte||fechaCorte;pintar();})
+  .catch(function(){datos=RESPALDO.avisos;fechaCorte=RESPALDO.fecha_corte;avisoFallback.hidden=false;pintar();});
  var btn=document.getElementById('inc-copiar');
  if(btn)btn.addEventListener('click',async function(){
-  var texto='Aviso para Barrio a Barrio (no oficial, no publicar sin revisión)\nCategoría: '+document.getElementById('inc-categoria').value+'\nZona: '+document.getElementById('inc-zona').value+'\nDetalle: '+document.getElementById('inc-texto').value;
+  var detalle=document.getElementById('inc-texto').value.trim();
   var aviso=document.getElementById('inc-aviso');
-  try{await navigator.clipboard.writeText(texto);aviso.textContent='✅ Borrador copiado. Envíalo por tu canal; no se ha publicado nada.';}
-  catch(e){aviso.textContent='Copia el texto a mano: '+texto;}
+  if(!detalle){aviso.textContent='Escribe primero qué pasa y dónde, sin datos personales.';return;}
+  var textoAviso='Aviso para Barrio a Barrio (no oficial, no publicar sin revisión)\nCategoría: '+document.getElementById('inc-categoria').value+'\nZona: '+document.getElementById('inc-zona').value+'\nDetalle: '+detalle;
+  try{await navigator.clipboard.writeText(textoAviso);aviso.textContent='✅ Borrador copiado en tu dispositivo. No se ha enviado ni publicado nada: todavía no hay canal de recepción del proyecto.';}
+  catch(e){aviso.textContent='No se pudo copiar automáticamente; copia el texto a mano.';}
  });
 })();
 window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true;});});

@@ -347,3 +347,10 @@ details.pliegue[open]>summary::after{content:" ▾"}
 .filtros select{font-size:18px;padding:12px;border:2px solid #78716c;border-radius:12px;min-height:52px;background:#fff}
 .registro-lista{list-style:none;padding:0}.registro-lista li{border:2px solid #d6cdb8;border-radius:14px;padding:14px;margin:10px 0;background:#fffdf8}
 @media(max-width:700px){.vistazo{grid-template-columns:1fr}.filtros label,.filtros select{width:100%}}
+
+/* Mi calle contadores 2026-12-26k */
+.contadores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.contador{background:#f5f0e6;border:2px solid #d6cdb8;border-radius:14px;padding:12px;text-align:center}
+.contador .k{display:block;font-size:15px;font-weight:bold}
+.contador strong{display:block;font-size:34px;line-height:1.1}
+@media(max-width:700px){.contadores{grid-template-columns:repeat(2,1fr)}}
