@@ -335,3 +335,9 @@ details.pliegue[open]>summary::after{content:" ▾"}
 .sr{position:absolute;left:-9999px}
 @media(min-width:701px){.summary-tres{grid-template-columns:repeat(3,1fr)}.temas{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){body{font-size:17px}h1{font-size:26px}.stat .v{font-size:30px}button,a.btn{width:auto}}
+/* Esqueleto Prisma i */
+.barra-accion{display:grid;gap:8px}.barra-accion .acciones-pagina{margin:0!important}
+.buscador-colapsado{margin:0}.en-investigacion .temas{grid-template-columns:repeat(3,1fr)!important}
+.en-investigacion details.tema{padding:10px 12px!important}.en-investigacion .tema .t{font-size:17px!important}
+.en-investigacion .tema .d{font-size:13px}
+@media(max-width:700px){.en-investigacion .temas{grid-template-columns:1fr!important}.summary-tres{grid-template-columns:1fr!important}}
