@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barrio a Barrio — Vivienda y coste de vida en Arco Iris</title>
+<title>Barrio a Barrio — ¿Conoces de verdad tu barrio? Arco Iris, Fuenlabrada</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -138,6 +138,21 @@
     td::before { content:attr(data-label); font-weight:bold; text-align:left; }
     td:first-child { font-weight:bold; font-size:23px; }
   }
+
+  .hero h1 { font-size:46px; }
+  .temas { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0; }
+  .tema { display:block; background:#fff; border:3px solid #14532d; border-radius:18px; padding:22px; color:#1a1a1a; text-decoration:none; min-height:120px; }
+  .tema .t { display:block; font-size:30px; font-weight:bold; color:#14532d; }
+  .tema .d { display:block; margin-top:8px; }
+  details.tema { border-style:dashed; border-color:#78716c; }
+  details.tema summary { cursor:pointer; list-style:none; }
+  .rapida { background:#14532d; color:#fff; border-radius:18px; padding:26px 22px; margin:22px 0; }
+  .rapida .v { font-size:52px; font-weight:bold; line-height:1.15; }
+  .nivel { font-weight:bold; text-transform:uppercase; letter-spacing:.04em; font-size:18px; }
+  .tarjetas { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .tarjeta img { width:100%; height:auto; border:2px solid #d6cdb8; border-radius:14px; }
+  .tarjeta .buttons { flex-direction:column; }
+  @media (max-width:600px){ .hero h1{font-size:36px} .temas{grid-template-columns:1fr} .tarjetas{grid-template-columns:1fr} .rapida .v{font-size:40px} }
 </style>
 </head>
 <body>
@@ -145,43 +160,50 @@
 <main id="contenido">
 <p class="tag">Barrio a Barrio · Piloto v0 · Datos en revisión</p>
 <p class="updated">Última actualización: 26 de diciembre de 2026.</p>
-<h1>Vivienda y coste de vida en Arco Iris</h1>
-<p class="big">Cerro-El Molino, Fuenlabrada.</p>
+<div class="hero"><h1>¿Conoces de verdad tu barrio?</h1><p class="big">Tu barrio, contado con datos.</p><p class="big">Arco Iris · Cerro-El Molino · Fuenlabrada</p><p>Descubre qué sabemos de Arco Iris: qué dicen los datos, qué está pasando y qué queda por comprobar.</p><p><strong>Más contexto. Más barrio. Datos que puedes comprobar.</strong></p></div>
 <p>Queremos responder a una pregunta sencilla:</p>
 <p><strong>¿Qué pasa en nuestro barrio, qué sabemos de verdad y cómo afecta a la vida de la gente?</strong></p>
 <p>En esta página lo contamos paso a paso. Sin palabras raras. Y diciendo siempre de dónde sale cada dato.</p>
 <section aria-labelledby="resumen">
 <h2 id="resumen">Arco Iris, tu barrio explicado con datos</h2>
 <div class="summary">
-<div class="stat"><p class="k">Población · 2022</p><p class="v">3.001</p><p><strong>3.001 personas</strong> — población registrada en 2022. Es la foto más reciente abierta del barrio, no la de hoy.</p></div>
-<div class="stat"><p class="k">Renta · 2024</p><p class="v">14.459 €</p><p><strong>14.459 €</strong> — renta estimada por persona y año. Cuenta orientativa: mezcla población de 2022 con renta de 2024.</p></div>
-<div class="stat"><p class="k">Alquiler · 2024</p><p class="v">665–724 €</p><p><strong>665–724 € al mes</strong> — medianas de alquiler por sección, pendientes de verificación en la fuente oficial.</p></div>
+<div class="stat" id="dato-poblacion"><p class="k">Población · 2022</p><p class="v">3.001</p><p><strong>3.001 personas</strong> — población registrada en 2022. Es la foto más reciente abierta del barrio, no la de hoy.</p></div>
+<div class="stat" id="dato-renta"><p class="k">Renta · 2024</p><p class="v">14.459 €</p><p><strong>14.459 €</strong> — renta estimada por persona y año. Cuenta orientativa: mezcla población de 2022 con renta de 2024.</p></div>
+<div class="stat" id="dato-alquiler"><p class="k">Alquiler · 2024</p><p class="v">665–724 €</p><p><strong>665–724 € al mes</strong> — medianas de alquiler por sección, pendientes de verificación en la fuente oficial.</p></div>
 <div class="stat"><p class="k">Información pendiente</p><p class="v">3 áreas</p><p><strong>3 áreas</strong> — temas aún por investigar. Urbanismo ya tiene primera ficha; servicios, presupuestos e información local siguen en investigación.</p></div>
 </div>
 </section>
 <nav class="areas" aria-label="Temas de Barrio a Barrio">
-<h2>Elige un tema</h2>
-<ul>
-<li><a href="#vivienda" aria-current="page">1. Vivienda y coste de vida — ficha activa</a></li>
-<li><a href="urbanismo.html">2. Urbanismo, limpieza, aceras y mantenimiento — primera ficha</a></li>
-<li><details><summary>3. Servicios públicos y atención ciudadana — en investigación. Pulsa para saber qué falta</summary>
+<h2>¿Qué quieres conocer?</h2>
+<div class="temas">
+<a class="tema" href="#vivienda"><span class="t">🏠 Vivienda</span><span class="d">¿Cuánto cuesta vivir aquí? Rentas, alquileres y coste de vida. Ficha activa.</span></a>
+<a class="tema" href="urbanismo.html"><span class="t">🚶 Mi calle</span><span class="d">¿Por qué mi calle está así? Obras, aceras, limpieza y mantenimiento. Primera ficha.</span></a>
+<details class="tema"><summary><span class="t">🏥 Servicios</span><span class="d">¿Qué servicios tenemos cerca? Equipamientos y atención ciudadana. En investigación: pulsa para saber qué falta.</span></summary>
 <p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
-<p>Qué sabemos: existe directorio de juntas de distrito y la de Cerro-El Molino está en calle Holanda, 2.</p>
-<p>Documentos que permitirían comprobarlo: guía de recursos por distrito, inventario oficial de equipamientos con fecha, horarios oficiales y tiempos de espera publicados por la administración responsable. Sin eso, no prometemos «tu servicio más cercano» como dato cerrado.</p></details></li>
-<li><details><summary>4. Presupuestos, gasto y contratación pública — en investigación. Pulsa para saber qué falta</summary>
+<p>Qué sabemos: la junta de Cerro-El Molino está en calle Holanda, 2.</p>
+<p>Documentos que permitirían comprobarlo: guía de recursos por distrito, inventario oficial de equipamientos con fecha, horarios oficiales y tiempos de espera publicados.</p></details>
+<details class="tema"><summary><span class="t">💶 Dinero público</span><span class="d">¿En qué se gasta el dinero en mi zona? Presupuestos e inversiones. En investigación: pulsa para saber qué falta.</span></summary>
 <p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
-<p>Qué sabemos: hay presupuesto municipal y portal de transparencia; el gasto por distrito solo se puede afirmar si el documento lo localiza.</p>
-<p>Documentos que permitirían comprobarlo: presupuesto pormenorizado, anexo de inversiones, ejecuciones trimestrales y contratos que nombren Cerro-El Molino o Arco Iris. Nunca repartiremos gasto municipal por población como si fuera gasto del barrio.</p></details></li>
-<li><details><summary>5. Información local y comparación de enfoques — en investigación. Pulsa para saber qué falta</summary>
+<p>Qué sabemos: hay presupuesto municipal y portal de transparencia; el gasto por distrito solo se afirma si el documento lo localiza.</p>
+<p>Documentos que permitirían comprobarlo: presupuesto pormenorizado, anexo de inversiones, ejecuciones y contratos que nombren Cerro-El Molino o Arco Iris. Nunca repartiremos gasto por población como si fuera gasto del barrio.</p></details>
+<details class="tema"><summary><span class="t">📰 Qué está pasando</span><span class="d">Noticias, decisiones y asuntos del barrio. En investigación: pulsa para saber qué falta.</span></summary>
 <p><strong>Estamos preparando esta área. Publicaremos información cuando dispongamos de fuentes verificables.</strong></p>
-<p>Qué sabemos: hay medios locales y notas municipales, con cobertura fina e irregular del distrito.</p>
-<p>Documentos que permitirían comprobarlo: RSS o archivo fechado de cada medio, notas municipales con fecha y titulares completos para agrupar estilo Prisma. Diremos «sin publicaciones detectadas en los feeds y periodo analizados», nunca omisión deliberada.</p></details></li>
-</ul>
-<p>Las áreas en investigación se pueden pulsar: explican qué falta y qué documento lo comprobaría. No publicamos obras, servicios ni cifras hasta tener fuente y fecha.</p>
+<p>Qué sabemos: hay medios locales y notas municipales, con cobertura fina del distrito.</p>
+<p>Documentos que permitirían comprobarlo: RSS o archivo fechado de cada medio y notas municipales con fecha. Diremos «sin publicaciones detectadas en los feeds y periodo analizados», nunca omisión deliberada.</p></details>
+</div>
+<p>Si un tema está en investigación, al pulsarlo explica qué falta. No publicamos cifras sin fuente y fecha.</p>
 </nav>
 
+<section class="rapida" id="vivienda-rapida" aria-labelledby="rapida-titulo">
+<p class="nivel">Vivienda · Respuesta rápida, en 10 segundos</p>
+<h2 id="rapida-titulo">¿Cuánto cuesta vivir en Arco Iris?</h2>
+<p class="v">665–724 € al mes de alquiler</p>
+<p>Es la mediana de 2024 en los dos trozos del barrio, <strong>con cautela</strong>: pendiente de comprobar en la fuente oficial. La renta estimada es de 14.459 € por persona y año.</p>
+<p><strong>Qué significa:</strong> el alquiler se llevaría en torno a una quinta parte del dinero medio de una casa. Cada casa es distinta: es una cuenta para hacerse una idea, no lo que paga una familia concreta.</p>
+<p><strong>Compruébalo:</strong> <a href="#vivienda" style="color:#fff">fuentes, cuentas y límites, paso a paso</a> · <a href="vivienda-arco-iris-2024.csv" download style="color:#fff">descargar los datos</a> · <a href="#compartir" style="color:#fff">compartir este dato</a></p>
+</section>
 <section class="card" id="vivienda">
-<p class="label">Dato seguro · Dónde estamos</p>
+<p class="nivel">Nivel 3 · Compruébalo</p><p class="label">Dato seguro · Dónde estamos</p>
 <h2>Arco Iris, en números</h2>
 <p>En el padrón de 2022, en Arco Iris vivían <strong>3.001 personas</strong>.</p>
 <p>Todo el distrito Cerro-El Molino tenía entonces <strong>41.043 personas</strong>.</p>
@@ -274,6 +296,25 @@
 <p>Si un dato no lo sabemos, lo decimos. No nos lo inventamos.</p>
 </section>
 
+
+<section class="card" id="compartir">
+<p class="label">Compartir este dato</p>
+<h2>Tarjetas para WhatsApp y redes</h2>
+<p>Descarga la imagen o compártela. Cada tarjeta lleva la cifra, qué significa, la fuente y la cautela si la hay.</p>
+<div class="tarjetas">
+<div class="tarjeta"><img src="tarjetas/tarjeta-poblacion.svg" alt="Tarjeta de Población en Arco Iris" width="1080" height="1350" loading="lazy">
+<div class="buttons"><button type="button" class="descargarPng" data-svg="tarjetas/tarjeta-poblacion.svg" data-nombre="tarjeta-poblacion.png">⬇ Descargar tarjeta PNG</button>
+<a class="btn" href="https://wa.me/?text=%C2%BFCu%C3%A1nta%20gente%20vive%20en%20Arco%20Iris%3F%203.001%20personas%20registradas%20en%202022.%20Dato%20comprobable%20en%20Barrio%20a%20Barrio%3A%20https%3A//prismanews.github.io/barrio-a-barrio/%23dato-poblacion" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+<button type="button" class="copiarEnlace" data-ancla="dato-poblacion">🔗 Copiar enlace al dato</button></div></div>
+<div class="tarjeta"><img src="tarjetas/tarjeta-renta.svg" alt="Tarjeta de Renta en Arco Iris" width="1080" height="1350" loading="lazy">
+<div class="buttons"><button type="button" class="descargarPng" data-svg="tarjetas/tarjeta-renta.svg" data-nombre="tarjeta-renta.png">⬇ Descargar tarjeta PNG</button>
+<a class="btn" href="https://wa.me/?text=%C2%BFCu%C3%A1nto%20dinero%20entra%20en%20las%20casas%20de%20Arco%20Iris%3F%2014.459%20%E2%82%AC%20de%20renta%20estimada%20por%20persona%20y%20a%C3%B1o%20%282024%2C%20cuenta%20orientativa%29.%20Barrio%20a%20Barrio%3A%20https%3A//prismanews.github.io/barrio-a-barrio/%23dato-renta" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+<button type="button" class="copiarEnlace" data-ancla="dato-renta">🔗 Copiar enlace al dato</button></div></div>
+<div class="tarjeta"><img src="tarjetas/tarjeta-alquiler.svg" alt="Tarjeta de Alquiler, con cautela en Arco Iris" width="1080" height="1350" loading="lazy">
+<div class="buttons"><button type="button" class="descargarPng" data-svg="tarjetas/tarjeta-alquiler.svg" data-nombre="tarjeta-alquiler.png">⬇ Descargar tarjeta PNG</button>
+<a class="btn" href="https://wa.me/?text=%C2%BFCu%C3%A1nto%20se%20paga%20de%20alquiler%20en%20Arco%20Iris%3F%20665%E2%80%93724%20%E2%82%AC%20al%20mes%20%282024%2C%20dato%20con%20cautela%2C%20pendiente%20de%20verificar%29.%20Barrio%20a%20Barrio%3A%20https%3A//prismanews.github.io/barrio-a-barrio/%23dato-alquiler" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+<button type="button" class="copiarEnlace" data-ancla="dato-alquiler">🔗 Copiar enlace al dato</button></div></div>
+</div><p id="avisoEnlace" aria-live="polite"></p></section>
 <section class="card">
 <h2>Descargar y compartir</h2>
 <p>Puedes bajar los números en una tabla. O copiar una frase para citar esta página.</p>
@@ -316,6 +357,27 @@ document.getElementById('copiarCita').addEventListener('click', async () => {
     try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
     aviso.textContent = ok ? '✅ Cita copiada' : 'Texto seleccionado: cópialo a mano';
   }
+});
+
+document.querySelectorAll('.copiarEnlace').forEach(function(b){
+  b.addEventListener('click', async function(){
+    var url = location.origin + location.pathname + '#' + b.dataset.ancla;
+    var aviso = document.getElementById('avisoEnlace');
+    try { await navigator.clipboard.writeText(url); aviso.textContent='✅ Enlace copiado: '+url; }
+    catch(e){ aviso.textContent='Copia este enlace: '+url; }
+  });
+});
+
+document.querySelectorAll('.descargarPng').forEach(function(b){
+  b.addEventListener('click', function(){
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas'); c.width=1080; c.height=1350;
+      c.getContext('2d').drawImage(img,0,0,1080,1350);
+      var a=document.createElement('a'); a.download=b.dataset.nombre; a.href=c.toDataURL('image/png'); a.click();
+    };
+    img.src = b.dataset.svg;
+  });
 });
 </script>
 </body>

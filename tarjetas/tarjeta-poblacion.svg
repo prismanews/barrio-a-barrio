@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Arial, sans-serif">
+<rect width="1080" height="1350" fill="#f7f3ea"/><rect width="1080" height="150" fill="#14532d"/>
+<text x="70" y="95" font-size="44" font-weight="bold" fill="#fff">BARRIO A BARRIO · ARCO IRIS</text>
+<text x="70" y="270" font-size="64" font-weight="bold" fill="#1a1a1a">¿Cuánta gente vive en</text>
+<text x="70" y="350" font-size="64" font-weight="bold" fill="#1a1a1a">Arco Iris?</text>
+<text x="70" y="540" font-size="150" font-weight="bold" fill="#14532d">3.001</text>
+<text x="70" y="630" font-size="52" font-weight="bold" fill="#1a1a1a">personas registradas en 2022</text>
+<text x="70" y="728" font-size="44" fill="#333">Es la foto abierta más reciente del barrio,</text>
+<text x="70" y="786" font-size="44" fill="#333">no la de hoy.</text>
+<text x="70" y="1130" font-size="36" fill="#333">Fuente: padrón municipal, Ayuntamiento de</text>
+<text x="70" y="1178" font-size="36" fill="#333">Fuenlabrada, 01-01-2022.</text>
+<text x="70" y="1270" font-size="34" font-weight="bold" fill="#14532d">Tecnología para entender, recordar y proteger</text>
+<text x="70" y="1320" font-size="34" fill="#333">prismanews.github.io/barrio-a-barrio</text></svg>
